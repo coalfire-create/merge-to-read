@@ -1,0 +1,185 @@
+{
+ "informative_datasets": [
+  "nsmc",
+  "klue_ynat",
+  "ag_news",
+  "sst2",
+  "trec",
+  "emotion",
+  "dbpedia"
+ ],
+ "tests": {
+  "HRL.1 own vs base->own": {
+   "acc_a": 0.6971875,
+   "acc_b": 0.76125,
+   "diff": 0.06406250000000002,
+   "p": 2.2493618795041667e-18,
+   "n01": 381,
+   "n10": 176,
+   "cluster_ci": [
+    0.03187499999999999,
+    0.09624999999999995
+   ],
+   "cell_wins": 13.0,
+   "cell_losses": 3.0,
+   "informative_diff": 0.07464285714285712,
+   "recorded_p": 2.2493618795041667e-18,
+   "holm_p": 6.7480856385125e-18
+  },
+  "HRL.2 avg->own vs base->own": {
+   "acc_a": 0.6971875,
+   "acc_b": 0.7209375,
+   "diff": 0.02375000000000005,
+   "p": 4.785334218267296e-07,
+   "n01": 151,
+   "n10": 75,
+   "cluster_ci": [
+    0.006249999999999978,
+    0.042187500000000044
+   ],
+   "cell_wins": 10.0,
+   "cell_losses": 5.0,
+   "informative_diff": 0.02749999999999997,
+   "recorded_p": 4.785334218267296e-07,
+   "holm_p": 4.785334218267296e-07
+  },
+  "HRL.3 rf(base,mass) vs own": {
+   "acc_a": 0.76125,
+   "acc_b": 0.69625,
+   "diff": -0.06499999999999995,
+   "p": 1.8513626438991003e-19,
+   "n01": 166,
+   "n10": 374,
+   "cluster_ci": [
+    -0.09625000000000006,
+    -0.032500000000000084
+   ],
+   "cell_wins": 3.0,
+   "cell_losses": 13.0,
+   "informative_diff": -0.07571428571428573,
+   "recorded_p": 1.8513626438991003e-19,
+   "holm_p": 7.405450575596401e-19
+  },
+  "HRL.4 rf(base) vs rf(full)": {
+   "acc_a": 0.735,
+   "acc_b": 0.69625,
+   "diff": -0.03874999999999995,
+   "p": 1.4683655384650024e-07,
+   "n01": 214,
+   "n10": 338,
+   "cluster_ci": [
+    -0.07000000000000006,
+    -0.0078125
+   ],
+   "cell_wins": 4.0,
+   "cell_losses": 12.0,
+   "informative_diff": -0.04571428571428571,
+   "recorded_p": 1.4683655384650024e-07,
+   "holm_p": 2.936731076930005e-07
+  },
+  "expl ta0.4->own vs base->own": {
+   "acc_a": 0.6971875,
+   "acc_b": 0.7146875,
+   "diff": 0.01750000000000007,
+   "p": 0.014402652082606986,
+   "n01": 281,
+   "n10": 225,
+   "cluster_ci": [
+    -0.01968749999999997,
+    0.05343750000000003
+   ],
+   "cell_wins": 8.0,
+   "cell_losses": 8.0,
+   "informative_diff": 0.02499999999999991,
+   "recorded_p": null
+  },
+  "expl wrong->own vs base->own": {
+   "acc_a": 0.6971875,
+   "acc_b": 0.70125,
+   "diff": 0.00406250000000008,
+   "p": 0.42170247551335605,
+   "n01": 118,
+   "n10": 105,
+   "cluster_ci": [
+    -0.009375000000000022,
+    0.01593750000000005
+   ],
+   "cell_wins": 9.0,
+   "cell_losses": 7.0,
+   "informative_diff": 0.0060714285714285054,
+   "recorded_p": null
+  },
+  "expl own vs avg->own": {
+   "acc_a": 0.7209375,
+   "acc_b": 0.76125,
+   "diff": 0.04031249999999997,
+   "p": 6.343667826499674e-10,
+   "n01": 282,
+   "n10": 153,
+   "cluster_ci": [
+    0.018437499999999996,
+    0.06125000000000003
+   ],
+   "cell_wins": 12.0,
+   "cell_losses": 4.0,
+   "informative_diff": 0.04714285714285715,
+   "recorded_p": null
+  }
+ },
+ "routing": {
+  "rf_base_mass": 0.976875,
+  "rf_full_mass": 0.966875
+ },
+ "per_dataset": {
+  "every:own:free": {
+   "nsmc": 0.78,
+   "klue_ynat": 0.695,
+   "klue_nli": 0.3575,
+   "ag_news": 0.84,
+   "sst2": 0.92,
+   "trec": 0.8575,
+   "emotion": 0.665,
+   "dbpedia": 0.975
+  },
+  "late:base:k3:free": {
+   "nsmc": 0.7425,
+   "klue_ynat": 0.625,
+   "klue_nli": 0.3675,
+   "ag_news": 0.6975,
+   "sst2": 0.9225,
+   "trec": 0.7575,
+   "emotion": 0.5525,
+   "dbpedia": 0.9125
+  },
+  "late:avg:k3:free": {
+   "nsmc": 0.715,
+   "klue_ynat": 0.6325,
+   "klue_nli": 0.365,
+   "ag_news": 0.7825,
+   "sst2": 0.925,
+   "trec": 0.8,
+   "emotion": 0.61,
+   "dbpedia": 0.9375
+  },
+  "late:wrong:k3:free": {
+   "nsmc": 0.7375,
+   "klue_ynat": 0.6375,
+   "klue_nli": 0.3575,
+   "ag_news": 0.705,
+   "sst2": 0.9125,
+   "trec": 0.74,
+   "emotion": 0.58,
+   "dbpedia": 0.94
+  },
+  "rf:base:mass": {
+   "nsmc": 0.7425,
+   "klue_ynat": 0.635,
+   "klue_nli": 0.3675,
+   "ag_news": 0.695,
+   "sst2": 0.9225,
+   "trec": 0.7525,
+   "emotion": 0.5675,
+   "dbpedia": 0.8875
+  }
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "merged_star": "avg",
+ "confirm_seeds": [
+  "2",
+  "3"
+ ],
+ "rows": [
+  {
+   "test": "HL.1 base cache is lossy",
+   "a": "late:base:k3:free",
+   "b": "every:own:free",
+   "acc_a": 0.60875,
+   "acc_b": 0.78875,
+   "recorded": [
+    0.60875,
+    0.78875
+   ],
+   "diff": 0.17999999999999994,
+   "mcnemar_p": 5.616276439033785e-22,
+   "b_only": 190,
+   "a_only": 46,
+   "cluster_ci95": [
+    0.05999999999999994,
+    0.3025
+   ],
+   "cells_b_wins": 12.0,
+   "cells_b_loses": 2.0,
+   "n_cells": 20,
+   "learnable_acc_a": 0.65625,
+   "learnable_acc_b": 0.9708333333333333,
+   "n_learnable_cells": 12,
+   "holm_p(HL.1-5)": 2.8081382195168924e-21
+  },
+  {
+   "test": "HL.2 merged cache > base cache",
+   "a": "late:base:k3:free",
+   "b": "late:avg:k3:free",
+   "acc_a": 0.60875,
+   "acc_b": 0.70125,
+   "recorded": [
+    0.60875,
+    0.70125
+   ],
+   "diff": 0.09250000000000003,
+   "mcnemar_p": 6.547255879138407e-10,
+   "b_only": 110,
+   "a_only": 36,
+   "cluster_ci95": [
+    0.03125,
+    0.15875000000000006
+   ],
+   "cells_b_wins": 10.0,
+   "cells_b_loses": 1.0,
+   "n_cells": 20,
+   "learnable_acc_a": 0.65625,
+   "learnable_acc_b": 0.80625,
+   "n_learnable_cells": 12,
+   "holm_p(HL.1-5)": 1.964176763741522e-09
+  },
+  {
+   "test": "HL.3 merged cache vs oracle",
+   "a": "every:own:free",
+   "b": "late:avg:k3:free",
+   "acc_a": 0.78875,
+   "acc_b": 0.70125,
+   "recorded": [
+    0.78875,
+    0.70125
+   ],
+   "diff": -0.08749999999999991,
+   "mcnemar_p": 7.464731934675673e-09,
+   "b_only": 39,
+   "a_only": 109,
+   "cluster_ci95": [
+    -0.18375000000000008,
+    0.007499999999999951
+   ],
+   "cells_b_wins": 2.0,
+   "cells_b_loses": 10.0,
+   "n_cells": 20,
+   "learnable_acc_a": 0.9708333333333333,
+   "learnable_acc_b": 0.80625,
+   "n_learnable_cells": 12,
+   "holm_p(HL.1-5)": 7.464731934675673e-09
+  },
+  {
+   "test": "HL.4 merged cache > wrong-expert cache",
+   "a": "late:wrong:k3:free",
+   "b": "late:avg:k3:free",
+   "acc_a": 0.59375,
+   "acc_b": 0.70125,
+   "recorded": [
+    0.59375,
+    0.70125
+   ],
+   "diff": 0.10750000000000004,
+   "mcnemar_p": 6.787217243074881e-10,
+   "b_only": 141,
+   "a_only": 55,
+   "cluster_ci95": [
+    0.02124999999999999,
+    0.21624999999999994
+   ],
+   "cells_b_wins": 9.0,
+   "cells_b_loses": 3.0,
+   "n_cells": 20,
+   "learnable_acc_a": 0.6354166666666666,
+   "learnable_acc_b": 0.80625,
+   "n_learnable_cells": 12,
+   "holm_p(HL.1-5)": 1.964176763741522e-09
+  },
+  {
+   "test": "HL.5 > merged+constraint",
+   "a": "every:avg:cons",
+   "b": "late:avg:k3:free",
+   "acc_a": 0.54875,
+   "acc_b": 0.70125,
+   "recorded": [
+    0.54875,
+    0.70125
+   ],
+   "diff": 0.15250000000000008,
+   "mcnemar_p": 4.938528318327324e-11,
+   "b_only": 234,
+   "a_only": 112,
+   "cluster_ci95": [
+    0.06496874999999998,
+    0.245
+   ],
+   "cells_b_wins": 14.0,
+   "cells_b_loses": 2.0,
+   "n_cells": 20,
+   "learnable_acc_a": 0.5833333333333334,
+   "learnable_acc_b": 0.80625,
+   "n_learnable_cells": 12,
+   "holm_p(HL.1-5)": 1.9754113273309296e-10
+  },
+  {
+   "test": "HL.6 router-free (maxlp) vs oracle",
+   "a": "every:own:free",
+   "b": "rf:avg:maxlp",
+   "acc_a": 0.78875,
+   "acc_b": 0.62,
+   "recorded": [
+    0.78875,
+    0.62
+   ],
+   "diff": -0.16874999999999996,
+   "mcnemar_p": 1.160507611322082e-24,
+   "b_only": 27,
+   "a_only": 162,
+   "cluster_ci95": [
+    -0.275,
+    -0.05625000000000002
+   ],
+   "cells_b_wins": 2.0,
+   "cells_b_loses": 13.0,
+   "n_cells": 20,
+   "learnable_acc_a": 0.9708333333333333,
+   "learnable_acc_b": 0.7020833333333333,
+   "n_learnable_cells": 12,
+   "holm_p(HL.1-5)": null
+  },
+  {
+   "test": "expl. router-free (mass) vs oracle",
+   "a": "every:own:free",
+   "b": "rf:avg:mass",
+   "acc_a": 0.78875,
+   "acc_b": 0.68875,
+   "recorded": [
+    0.78875,
+    0.68875
+   ],
+   "diff": -0.09999999999999998,
+   "mcnemar_p": 1.311956781723885e-10,
+   "b_only": 39,
+   "a_only": 119,
+   "cluster_ci95": [
+    -0.20628125,
+    0.003750000000000031
+   ],
+   "cells_b_wins": 2.0,
+   "cells_b_loses": 10.0,
+   "n_cells": 20,
+   "learnable_acc_a": 0.9708333333333333,
+   "learnable_acc_b": 0.7854166666666667,
+   "n_learnable_cells": 12,
+   "holm_p(HL.1-5)": null
+  }
+ ]
+}

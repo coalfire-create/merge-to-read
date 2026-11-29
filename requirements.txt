@@ -1,0 +1,13 @@
+# Versions used for the reported runs (from validation/req_pinned.txt).
+torch==2.15.0
+transformers==5.22.2
+peft==0.21.2
+accelerate==1.15.0
+safetensors==0.8.0
+tokenizers==0.23.3
+huggingface_hub==2.4.0
+numpy==2.5.4
+# analysis / data building (versions not pinned in the original runs)
+scipy
+datasets      # only for validation/cash_real_data.py and genqa_data.py
+matplotlib    # only for paper/make_figures*.py

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+validation/work/
+validation/logs/
+validation/data/
+models/
+.venv/

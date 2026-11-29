@@ -1,0 +1,13 @@
+e0157f0f6fa18ae587d42e2a42ee121cb1cfdbc001104429c5a9d18fb38a2a63  cash_regmean_real.py
+76040b71559f01e9afdc60aac5dea7cec2e8820035992e790abb952cec679dff  cash_latebind_real.py
+8e1a95310e7a116b0a70d8eae5c203b83ff1c59dd7e9fd21eb517dfabda6d4ba  cash_doccache.py
+a43285393b08c0b1cba9b5760c878fb19817e9fa1f0a59497ed6820f0aad949e  cash_lbe.py
+--- 2026-11-14 20:01:05 after docstring correction, before any real-data result
+7f75d172a7e2d42170d335bf4f43a2f06218042e516fee0bd4b94b65e6fa9e15  cash_regmean_real.py
+--- 2026-11-14 21:07:45 genqa (paper-support session), frozen before any run incl. smoke
+354647ffa55ddb213eefdd951005b45e42ed45578b54760c92d1eeb04443aaf7  genqa_latebind.py
+dacee45d7093c9048f67a1ccdc7a252bca3ac4226f5a7c2ec7af3126268586c7  genqa_data.py
+7586397b6f788706d72700f003cf92a45e85f388f58084b5c4d55aec6a355560  data/genqa.json
+--- 2026-11-14 21:09:23 genqa v2 after peer review (gate on dev seed 0, confirm seeds 1-2, H0.a/H0.b, bs 8). v1 (354647ff) smoke stopped before its output was read; no full run of v1.
+fd1dfa26775221db626fa48c24f55a487f74e6a2bcb541c78307b7f049bd3680  genqa_latebind.py
+cash_regmean_real_scale.py  2d4217ac0f6d6c93d52b2cf86d8d4ee78a9c772765e51c062327517a01136fcc  (registered 2026-11-15, before any 1.5B late-binding result)
