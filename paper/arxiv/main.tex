@@ -1,0 +1,600 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage{kotex}        % Korean label strings (ko.TeX, in TeX Live)
+\else
+  \usepackage{fontspec}
+  \usepackage{xeCJK}
+  \setCJKmainfont{Apple SD Gothic Neo}
+  \setCJKmonofont{Apple SD Gothic Neo}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,multirow}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\pts}{\,pts}
+
+\title{Merge to Read, Route to Speak:\\ Merged LoRA Adapters as Shared Prompt Encoders for Expert Read-out}
+\author{Jeonghan Lee\\ \small Myongji University \\ \small \texttt{leejh0617@mju.ac.kr}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Serving many LoRA experts on one backbone means re-encoding each prompt once per expert, reusing a base-model cache the
+adapters were never trained to read, or merging the experts. We find that merging damages the experts' output interface far
+more than what the merged adapter computes over the prompt, and we use the merge only to read: the prompt is encoded once
+with a merged adapter, and the right expert processes only the last three prompt tokens and its answer. This needs no
+training, works with standard LoRA, and keeps no per-expert cache state. On 8 English and Korean classification datasets
+(3,200 paired items; hypotheses pre-registered with recorded script hashes), a base-model cache costs 6.4 points of accuracy
+against an expert reading the whole prompt, an averaged-adapter cache 4.0, and a cache from a RegMean merge of the LoRA
+updates 1.3 (95\% CI 0.1 to 2.7); on Qwen2.5-1.5B its pooled accuracy equals the experts' (83.3\% vs 83.3\%). A router-free
+selector picks the right expert for 99.6\% of prompts, at 18\% of the prompt computation of running every expert, but 1.41
+times that of one perfectly routed expert. Used as an ordinary model, the same merge trails the router-free encoder by 14.6
+points even when decoded under the correct label set (3.7 at 1.5B), so the advantage is concentrated in small models. On six
+generative tasks with no label set, the RegMean cache is indistinguishable from the experts (66.3\% vs 66.9\% exact match)
+and leads the merged model by 15.0 points. A synthetic benchmark (no recorded hashes) locates the loss of base-cache reuse in
+the prefix residual stream: a per-expert K/V correction does not recover it, a merged encoder does. We report every pre-
+registered outcome, including the failures: a base cache is not enough on real data, and late binding does not preserve the
+gain of label-skewed silo ensembles.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+
+Multi-LoRA serving systems such as S-LoRA \citep{sheng2023slora} and Punica \citep{chen2023punica} share the backbone
+weights across adapters but not the prompt. Under standard LoRA \citep{hu2022lora} every adapter changes every key and value,
+so a prompt that $N$ experts might answer is prefilled $N$ times and cached $N$ times. Three families of answers exist.
+(i)~Train adapters to read a base-model cache: Activated LoRA \citep{greenewald2025alora,li2025aloraserving}, ICaRus
+\citep{woo2026icarus} and PrefillShare \citep{woo2026prefillshare}. (ii)~Reuse a base cache under standard adapters anyway
+and accept a loss---between 0.8 and 4.6 points of exact match on GSM8K \citep{rajput2026sharedprefix}---or patch it with a
+small per-expert cache \citep{jeon2026precache,wang2026forkkv,jeon2026lragent}. (iii)~Merge the experts into one adapter
+\citep{ilharco2023taskarithmetic,yadav2023ties,jin2023regmean} and serve a single model, which degrades as the number of
+experts grows.
+
+We start from an observation about (iii). When merging fails, it fails mostly at the \emph{output interface}: the merged model
+stops emitting valid answers, yet under a label constraint its read-out still carries expert knowledge, and repairing the
+interface by label-free self-training buys nothing beyond the constraint itself (\S\ref{sec:motivation}). The merged adapter
+is a usable \emph{reader} and a poor \emph{speaker}. This suggests a fourth answer: use the merge only as the shared prompt
+encoder and let each expert speak. With causal attention, prefilling the positions before $T-k$ under the merged adapter and
+continuing under the expert is exact, so one cache serves every expert (\S\ref{sec:method}).
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{Late binding over a merged prefix cache} for standard LoRA experts, with a cache-matching merge (RegMean on the
+  LoRA updates) as the encoder and a router-free selector. No training and no per-expert cache state (\S\ref{sec:method}).
+\item \textbf{Real-data evidence} on 8 datasets in two languages and two model sizes: the RegMean cache is within 1.3 points
+  of the experts at 0.5B and equals them in pooled accuracy at 1.5B, while a base cache loses 6.4 and 4.0 points (\S\ref{sec:real}--\ref{sec:scale}).
+\item \textbf{The merged adapter reads better than it answers:} used as a model, even with the correct label set, the same
+  merge is 14.6 points behind the router-free shared encoder (15.0 behind the shared encoder with the correct expert answering)
+  on real classification, and 15.0 points behind on generative tasks with no
+  label set (\S\ref{sec:real}, \S\ref{sec:gen}).
+\item \textbf{Locating the loss:} a per-expert K/V correction on a base cache does not recover the base-cache loss, while a
+  merged encoder does, so the loss lies in the prefix residual stream (\S\ref{sec:synthetic}).
+\item \textbf{A pre-registered protocol}---for the real-data, generative, document-cache and silo experiments, hypotheses and decision
+  rules frozen in code with recorded hashes before each run (the synthetic experiments have no recorded hashes), failures reported, every result re-computed by an independent analysis---and three negative or boundary results:
+  base-cache reuse is not enough on real data, the margin over a constrained merged model shrinks with scale, and late binding
+  fails for ensembles of label-skewed silo experts (\S\ref{sec:silo}).
+\end{itemize}
+
+%======================================================================
+\section{Related work}
+
+\paragraph{Cache sharing across adapters and models.}
+Activated LoRA \citep{greenewald2025alora} trains adapters that apply only after an invocation point, so that the prefix
+cache is the base model's; \citet{li2025aloraserving} reuse such caches across adapters in a serving system. ICaRus and
+PrefillShare \citep{woo2026icarus,woo2026prefillshare} freeze a prefill module and fine-tune decoders. These need training.
+Training-free work reuses a base cache under standard LoRA: \citet{rajput2026sharedprefix} measures losses of 0.8 to 4.6 points
+of exact match on GSM8K with Qwen3-1.7B and does not establish quality equivalence; \citet{zuo2026rethinking} prefill documents
+with the base model and enable LoRA only when decoding. PReCache \citep{jeon2026precache}, ForkKV \citep{wang2026forkkv} and
+LRAgent \citep{jeon2026lragent} keep a base cache plus a small per-adapter cache (PReCache reports about one point of loss on
+8B models); DroidSpeak \citep{liu2024droidspeak} recomputes selected layers across fine-tuned variants. A separate line
+translates or partially recomputes caches between \emph{different} models -- closed-form linear maps within a model family
+\citep{crossmodelkv2026}, learned or functional translators \citep{cachebridge2026,universalkv2026} and selective recomputation
+of information-dense tokens \citep{rarecache2026} -- and KVShareArena \citep{kvsharearena2026} benchmarks reuse across contexts
+and checkpoints. These methods map one model's cache into another's; ours instead chooses \emph{which} model writes the shared
+cache, so that every expert can read it without translation. In our searches (to 29 November 2026) no prior work uses a
+\emph{merged} adapter as the shared encoder, and none runs router-free selection or an ensemble over one shared cache.
+
+\paragraph{Model merging and its repair.}
+Task arithmetic \citep{ilharco2023taskarithmetic}, TIES \citep{yadav2023ties} and RegMean \citep{jin2023regmean} combine
+fine-tuned weights; AdaMerging \citep{yang2024adamerging}, Representation Surgery \citep{yang2024surgery}, layer-wise
+distillation \citep{xu2025prodistill} and SyMerge \citep{jung2024symerge} repair merged models, mostly with unlabeled data and
+often with the experts as teachers; SurgeryV2 \citep{yang2024surgeryv2} extends the surgery to every layer, RegMean++
+\citep{nguyen2025regmeanpp} adds inter-layer dependencies to RegMean, and output-space projection \citep{outputproj2026} casts
+merging as a calibrated quadratic programme with RegMean as a special case. Representation-side work finds that merging
+biases hidden states: features decay with depth \citep{qu2024vanishing}, and in decoder models the drift from each source
+model accumulates across token positions \citep{darts2026}. Our results are consistent with that drift -- a merged cache is
+not lossless (\S\ref{sec:limits}) -- but make a narrower, measured claim: the prefix representation that survives merging is
+close enough for each expert to \emph{read}, whereas the merged model's own output interface is not. DARTS corrects the drift
+with a trained, position-dependent module; we avoid correcting it by handing the last $k$ positions, where decisions are
+made, back to the expert. We use RegMean unchanged; the new element is using it as a cache encoder whose Gram matrices come
+from each expert reading its own unlabeled prompts.
+
+\paragraph{Routing among adapters.}
+Arrow \citep{ostapenko2024arrow}, LoGo \citep{lee2025logo} and task-representation routing \citep{dhasade2026lorauter} select
+or mix adapters per input from weights, projections or task representations. Our selector uses only each expert's output
+distribution over its own label set, read off one shared cache.
+
+%======================================================================
+\section{Method}\label{sec:method}
+
+\paragraph{Late binding.} For a prompt of length $T$ and switch point $s=T-k$, positions $<s$ are computed with adapter PRE
+(the merged adapter, or none), and positions $\ge s$ and all generated tokens with adapter SUF (the prompt's expert). Because
+attention is causal, this equals prefilling positions $<s$ under PRE, storing the KV cache and continuing under SUF; one cache
+therefore serves every expert. We implement it with forward hooks on the q/k/v/o projections that add each adapter's LoRA
+update by position, verified against PEFT ($2\times10^{-5}$), mask versus cache shortcut (0) and cached versus recomputed
+($\le 6\times10^{-5}$ maximum logit error). We use $k=3$, the assistant header of the chat template, so the expert re-reads
+none of the user's tokens.
+
+\paragraph{Cache-matching merge.} For each adapted linear map, expert $i$'s LoRA update $\Delta W_i=B_iA_i$ is combined in
+closed form,
+\begin{equation}
+\Delta W^{*} = \Big(\sum_i \Delta W_i\, G_i\Big)\Big(\sum_i G_i\Big)^{-1}, \qquad G_i = X_i^{\top}X_i ,
+\end{equation}
+where $X_i$ holds that map's inputs when expert $i$ reads its own unlabeled prompts, with off-diagonals of $G_i$ shrunk by
+$\alpha=0.9$. This is RegMean \citep{jin2023regmean} applied to LoRA updates: each layer of the merged encoder reproduces, in
+least squares, what each expert computes on its own inputs. It needs unlabeled prompts and no labels.
+
+\paragraph{Router-free selection (classification).} All experts read out over the shared cache ($k$ tokens plus their label
+strings); the expert whose own label set receives the largest total probability mass answers with its best label. No task id
+and no trained router are used.
+
+\paragraph{Cost.} We count prompt-token forwards. On the real classification suite (mean prompt 51 tokens, 8 experts),
+running every expert separately costs 410.9 forwards per prompt; one shared cache plus eight read-outs of $k=3$ tokens costs
+72.4 (18\% of that). The 18\% is relative to running all eight experts; a deployment with a perfect router would run one expert
+on the full prompt (51.4 forwards), and the shared cache costs 1.41 times that. The saving therefore applies when no router is
+available or its errors matter. On the generative suite (mean prompt 112 tokens, 6 experts) the figures are 672 and 127 (19\%,
+again against all experts). Per-expert cache
+storage is zero, against 6,144 floats per token for a full KV cache of our backbone and 768 for a PReCache-style K/V
+correction. We do not report wall-clock time or serving-engine memory.
+
+%======================================================================
+\section{Why use the merge only as a reader}\label{sec:motivation}
+
+On a controlled benchmark of 10 synthetic domains with idiosyncratic label vocabularies (prompts of about 20 tokens; 40 test
+prompts per domain; dev seeds 0--1, confirm seeds 2--3; setup as in \S\ref{sec:protocol}):
+\begin{itemize}
+\item \textbf{Merging collapses free generation} as the number of merged experts grows: at $N=10$ a linear merge answers 1.2\%
+  of prompts correctly (SVD merge 43.0\%), while routing each prompt to its own expert gives 78.9\% (Figure~\ref{fig:scaling}).
+\item \textbf{The read-out still carries expert knowledge.} 71.5\% of the merged model's errors are not even a valid label.
+  Under a label constraint the merged model beats the base model under the same constraint (linear 52.2$\to$59.0,
+  $p=10^{-6}$; SVD 52.2$\to$68.4, $p=4\times10^{-19}$). A linear probe cannot show this: the base model's probe is already at
+  91.8\% on these domains (Figure~\ref{fig:mech}).
+\item \textbf{Repairing the interface does not add accuracy.} Self-training the merged model on its own constrained outputs,
+  with no labels (Appendix~\ref{app:cash}), restores free generation (22.5\%$\to$64.4\%) but never exceeds constrained decoding
+  of the unrepaired merge (SVD, $N=10$: 69.6 vs 68.4). RegMean, with no training, reaches 73.3\% in free generation on the
+  same seeds.
+\end{itemize}
+The remaining accuracy is therefore not in making the merged model speak. Late binding keeps the experts as speakers and uses
+the merge only to read.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig/fig1_scaling.pdf}
+\caption{Synthetic benchmark, confirm seeds: free generation of a merged model collapses as more experts are merged, while the
+same merge under a label constraint, or after label-free self-training (CASH, Appendix~\ref{app:cash}), recovers much of the gap.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{fig/fig2_mechanism.pdf}
+\caption{$N=10$ experts: a linear probe on the last prompt token decodes the answer from every model, base included (saturated,
+so uninformative); constrained decoding shows the merged adapter still beats the base model; free generation fails.}
+\label{fig:mech}
+\end{figure}
+
+%======================================================================
+\section{Experimental protocol}\label{sec:protocol}
+
+\paragraph{Models.} Qwen2.5-0.5B-Instruct \citep{qwen2024qwen25} in fp32 unless stated; Qwen2.5-1.5B-Instruct in bf16 for the
+scale replication. Experts are LoRA adapters of rank 16 on q/k/v/o (scaling 32), trained with AdamW at learning rate
+$3\times10^{-4}$ on 200 items for 3 epochs. Decoding is greedy.
+
+\paragraph{Benchmarks.} \emph{Real classification:} NSMC \citep{park2016nsmc}, KLUE-YNAT and KLUE-NLI \citep{park2021klue}
+(Korean); AG News and DBpedia \citep{zhang2015charcnn}, SST-2 \citep{socher2013sst}, TREC \citep{li2002trec} and Emotion
+\citep{saravia2018carer} (English); one expert per dataset; label strings are prefixed per dataset (e.g.\
+\texttt{SENT:positive}, \texttt{감성:긍정}); 200 test items per dataset and seed. \emph{Generative:} SQuAD
+\citep{rajpurkar2016squad}, KorQuAD \citep{lim2019korquad} and KLUE-MRC (extractive QA), and CoNLL-2003 organisations
+\citep{tjongkimsang2003conll}, WikiANN-en persons \citep{pan2017wikiann} and KLUE-NER locations (entity lists), each with its own
+output format (\texttt{ANS: x}, \texttt{정답 $\to$ x}, \texttt{[[x]]}, \texttt{ORG=a|b}, \texttt{PER: a; b},
+\texttt{장소\{a, b\}}); 200 training, 100 unlabeled and 200 test items per task. \emph{Synthetic:} \S\ref{sec:motivation}.
+
+\paragraph{Pre-registration.} For the real-data, generative, document-cache and silo experiments, every hypothesis, threshold
+and pre-stated reading of the outcome was frozen in the experiment script's docstring before its first full run, and the
+script's SHA-256 hash was recorded (Appendix~\ref{app:prereg}). The synthetic experiments (\S\ref{sec:motivation},
+\S\ref{sec:synthetic}) have no recorded hashes, so we treat them as mechanism evidence rather than pre-registered tests; the
+union-constrained baseline, the $k$ sweeps and the format/content decomposition of \S\ref{sec:gen} are exploratory or post hoc,
+as marked. For the later experiments the run queue checked each script's hash and refused to run an edited one. Where a design has dev and
+confirm seeds, the dev seeds were used only to choose a merge and hypotheses are judged on the confirm seeds; the real-data
+suites pool two seeds, as registered.
+
+\paragraph{Statistics.} Arms are compared on the same items with exact McNemar tests \citep{mcnemar1947}. Because items within
+a (seed, dataset) cell are not independent, we also report cluster-bootstrap 95\% confidence intervals of the difference over
+cells (10,000 resamples) and the number of cells each arm wins; Holm correction \citep{holm1979} is applied over the
+directional tests of each experiment. Every reported number was recomputed from the stored per-item outcomes by analysis code
+written separately from the experiment code; all accuracies and $p$-values matched, and for the generative suite every stored
+output was re-scored with an independently written scorer (no disagreements).
+
+%======================================================================
+\section{Results}
+
+\subsection{Real classification data}\label{sec:real}
+
+\begin{table}[t]
+\centering\small
+\caption{Real data, Qwen2.5-0.5B, 3,200 paired items ($k=3$; free generation unless noted). CI: cluster-bootstrap 95\%
+interval of the difference to the expert over 16 (seed, dataset) cells.}
+\label{tab:real}
+\begin{tabularx}{\linewidth}{Yrrr}
+\toprule
+Prompt encoder $\to$ answering adapter & Acc. & vs.\ own & CI \\
+\midrule
+own expert reads the whole prompt & 76.1 & --- & \\
+RegMean cache $\to$ own expert & \textbf{74.8} & $-1.3$ ($p=0.002$) & $[-2.7,-0.1]$ \\
+RegMean cache, router-free (99.6\% correct selection) & 74.4 & $-1.7$ ($p=2\mathrm{e}{-4}$) & $[-3.1,-0.3]$ \\
+router-free, every expert reads the full prompt & 73.5 & $-2.6$ & \\
+average-merge cache $\to$ own expert & 72.1 & $-4.0$ ($p=6\mathrm{e}{-10}$) & $[-6.1,-1.8]$ \\
+wrong expert's cache $\to$ own expert & 70.1 & $-6.0$ & \\
+base-model cache $\to$ own expert & 69.7 & $-6.4$ ($p=2\mathrm{e}{-18}$) & $[-9.6,-3.2]$ \\
+router-free over the base cache & 69.6 & $-6.5$ & $[-9.6,-3.3]$ \\
+RegMean model, decoding restricted to the correct dataset's labels & 59.8 & $-16.3$ & \\
+RegMean model, decoding restricted to the union of all labels & 59.8 & $-16.3$ & \\
+RegMean model, free generation & 45.8 & $-30.3$ & $[-38.5,-21.8]$ \\
+average merge / base model, free generation & 8.6 / 0.0 & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig/fig8_real_data.pdf}
+\caption{Accuracy on 8 real datasets (3,200 paired items) at two model sizes. Error bars are cluster-bootstrap intervals of each
+arm's accuracy across the 16 (seed, dataset) cells, which differ widely in difficulty; paired differences are in
+Tables~\ref{tab:real} and~\ref{tab:scale}.}
+\label{fig:real}
+\end{figure}
+
+Table~\ref{tab:real} and Figure~\ref{fig:real} give the pre-registered comparisons.
+\begin{itemize}
+\item \textbf{A base cache is not enough.} The hypothesis that it stays within 3 points failed ($-6.4$; 13 of 16 cells lose).
+  Router-free selection over it picks the right expert for 97.7\% of prompts but inherits the loss.
+\item \textbf{A merged cache beats the base cache.} The average merge recovers 2.4 points ($p=5\times10^{-7}$, CI
+  $[+0.6,+4.2]$); the RegMean merge recovers 5.1 ($p=5\times10^{-15}$, CI $[+2.3,+8.0]$), 79\% of the gap, and beats the
+  average merge by 2.7 ($p=5\times10^{-7}$, CI $[+1.3,+4.1]$).
+\item \textbf{The RegMean cache stays within the registered 3-point margin} of the experts. Its loss is nevertheless
+  significant and consistent ($-1.0$ and $-1.7$ on the two seeds; 11 of 16 cells), so we call it small, not lossless.
+  Router-free selection over it costs a further 0.4 points.
+\item \textbf{The shared cache beats the merged model with a constrained decoder} by 14.6 points for router-free selection (15.0 with the correct expert answering; $p=4\times10^{-71}$, CI
+  $[+10.5,+18.6]$, 14 of 16 cells). We had pre-registered a \emph{tie} here, because the two tie on the synthetic benchmark
+  (\S\ref{sec:synthetic}). The union constraint is not the problem: it selects the correct dataset for every item, and its
+  outputs equal those under the correct dataset's labels. The merged model is weak at answering \emph{within} each dataset,
+  while the same merge used as a reader loses 1.3 points.
+\item \textbf{Honesty check:} RegMean alone does not solve the benchmark (45.8\% in free generation), so a known merge does
+  not make the method unnecessary.
+\end{itemize}
+The RegMean cache is below its own expert by more than a point on four of the eight datasets: NSMC $-4.75$ (73.25 vs own expert
+78.0, and below the base cache at 74.25), Emotion $-3.25$ (63.25 vs 66.5), KLUE-YNAT $-1.75$ (67.75 vs 69.5) and DBpedia $-1.25$
+(96.25 vs 97.5); on AG News, SST-2 and TREC it is within one point of the experts. A wrong expert's cache is no better than the base cache ($+0.4$, CI $[-0.9,+1.6]$): merged
+caches help not because they carry the right expert's features specifically, but because a merge of all experts adapts the
+encoding so that every expert can read it. KLUE-NLI is at chance even for its own expert at 0.5B (35.8\%); excluding it
+changes no conclusion (RegMean cache $-1.5$, CI $[-2.9,-0.1]$).
+
+\subsection{Scale: Qwen2.5-1.5B}\label{sec:scale}
+
+The same protocol, hypotheses and thresholds were re-registered and run on Qwen2.5-1.5B-Instruct with experts retrained on
+that backbone (Table~\ref{tab:scale}; Figure~\ref{fig:real}, right). All hypotheses hold, and by the pre-stated reading the
+0.5B result is not an artefact of model size: the RegMean cache's pooled accuracy equals the experts' (8 cells better, 7 worse; by dataset, TREC is $-3.5$, NSMC $-2.0$ and Emotion $+2.25$), beats the
+base cache by 4.0 points ($p=6\times10^{-14}$, CI $[+1.3,+7.4]$) and the average-merge cache by 3.3 ($p=4\times10^{-12}$, CI
+$[+1.0,+6.0]$), and router-free selection is correct for 99.2\% of prompts.
+
+\begin{table}[t]
+\centering\small
+\caption{The real-data RegMean protocol at two model sizes (3,200 paired items each). CI: cluster-bootstrap 95\% interval of
+the 1.5B difference to the expert.}
+\label{tab:scale}
+\begin{tabularx}{\linewidth}{Yrrrr}
+\toprule
+Arm & 0.5B & 1.5B & 1.5B vs.\ own & CI \\
+\midrule
+own expert reads the whole prompt & 76.1 & 83.3 & --- & \\
+RegMean cache $\to$ own expert & 74.8 & \textbf{83.3} & $0.0$ ($p=1.0$) & $[-1.2,+1.1]$ \\
+RegMean cache, router-free & 74.4 & 82.7 & $-0.6$ ($p=0.10$) & $[-1.8,+0.5]$ \\
+average-merge cache $\to$ own expert & 72.1 & 80.0 & $-3.3$ & \\
+base-model cache $\to$ own expert & 69.7 & 79.3 & $-4.0$ & \\
+RegMean model, correct-dataset labels & 59.8 & 79.0 & $-4.3$ & \\
+RegMean model, free generation & 45.8 & 66.5 & $-16.8$ & $[-30.8,-5.6]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two margins shrink with scale. First, the base-cache loss falls from 6.4 to 4.0 points, and more than half of the 1.5B loss
+comes from one dataset, KLUE-NLI (own expert 76.5, base cache 56.5, RegMean cache 75.0), which the 0.5B experts did not learn
+in this prompt format. Without it a base cache costs 1.7 points (CI $[-3.6,-0.0]$) and the RegMean cache gains 1.9 over it
+(CI $[+0.6,+3.5]$); the merged encoder matters most where the decisive features relate parts of the prompt to each other
+(NLI's premise and hypothesis; TREC 80.0$\to$84.2). Second, the gap to a constrained merged model falls from 14.6 to 3.7 points for router-free selection
+(CI $[+0.8,+6.7]$; from 15.0 to 4.3 with the correct expert answering; paired across sizes the shrinkage is $-10.7$ points, CI
+$[-15.1,-6.5]$), because the 1.5B RegMean model under a label constraint is much stronger (79.0\%). Its free generation
+still breaks the output interface (66.5\%; TREC 10.2\%), so against an unconstrained merge the cache remains far ahead.
+
+\subsection{No label set: generative experts}\label{sec:gen}
+
+Constrained decoding is unavailable when outputs are open. The six generative tasks of \S\ref{sec:protocol} test this case. The
+question sits inside the cached prefix; the expert reads only the assistant header. Seed 0 served as a pre-registered gate
+(each task's expert must beat the base model by at least 10 points; all six passed, by 35 to 59 points), and hypotheses were
+judged on seeds 1--2 (2,400 paired items). The primary metric is strict: the first output line must match the task's own
+format and the normalised content must equal the gold answer (set equality for lists).
+
+\begin{table}[t]
+\centering\small
+\caption{Generative experts, Qwen2.5-0.5B, confirm seeds, strict exact match (2,400 paired items). CI: cluster-bootstrap 95\%
+interval over 12 (seed, task) cells.}
+\label{tab:gen}
+\begin{tabularx}{\linewidth}{Yrrr}
+\toprule
+Arm & Acc. & vs.\ own & CI \\
+\midrule
+own expert reads the whole prompt & 66.9 & --- & \\
+RegMean cache $\to$ own expert & \textbf{66.3} & $-0.6$ ($p=0.33$) & $[-1.8,+0.5]$ \\
+average-merge cache $\to$ own expert & 64.7 & $-2.2$ & \\
+base-model cache $\to$ own expert & 63.4 & $-3.5$ ($p=3\mathrm{e}{-6}$) & $[-5.0,-2.2]$ \\
+wrong expert's cache $\to$ own expert & 58.0 & $-8.9$ & \\
+RegMean model (no expert) & 51.3 & $-15.6$ & $[-24.9,-7.2]$ \\
+average merge / base model (no expert) & 6.8 / 0.0 & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig/fig9_generative.pdf}
+\caption{Strict exact match by task (confirm seeds). The bracket on the pooled RegMean-model bar shows its score when output
+format and list separators are ignored (post hoc).}
+\label{fig:gen}
+\end{figure}
+
+All four pre-registered hypotheses hold (Table~\ref{tab:gen}, Figure~\ref{fig:gen}). The RegMean cache is 15.0 points ahead of
+the RegMean model ($p=8\times10^{-66}$, CI $[+7.4,+23.4]$, 12 of 12 cells; 13.0 under a lenient metric that accepts any task's
+format), statistically indistinguishable from the experts ($-0.6$, $p=0.33$), and 2.9 points ahead of the base cache
+($p=3\times10^{-6}$, CI $[+1.9,+4.1]$, 12 of 12 cells). Neither RegMean alone nor the base model comes within 3 points of the
+experts.
+
+How much of the 15 points is format? The merged model mixes the six output formats---for example \texttt{PER: a, b} with the
+KLUE task's comma; 88.7\% of its outputs match the task's own format. A post-hoc score that ignores wrappers and list
+separators puts the gap at 8.7 points (57.6 vs 66.3; $p=10^{-30}$; CI $[+4.3,+13.2]$): about 6 points are format mixing and
+about 9 are content. The content gap is concentrated in CoNLL organisations (46.8 vs 66.5; the merged model lists one of
+several organisations or merges ``A v B'' fixtures), KorQuAD (54.2 vs 65.5) and WikiANN persons (71.5 vs 87.5); on SQuAD,
+KLUE-MRC and KLUE locations the merged model's content matches the cache's and its loss is format only. As in classification,
+who answers matters more than which cache is read: the cache type spans 63.4--66.3, the answering model 51.3--66.3. A wrong
+expert's cache is worse than the base cache here ($-5.4$, CI $[-12.0,-0.7]$), driven by KorQuAD encoded under the KLUE-MRC
+expert (35.5 vs 60.2): a foreign expert's prefix can actively mislead.
+
+\subsection{Where the loss lives (synthetic benchmark)}\label{sec:synthetic}
+
+On the synthetic benchmark (\S\ref{sec:motivation}; confirm seeds, 800 paired items) base-cache reuse is much lossier
+(Table~\ref{tab:synth}): 18.0 points ($p=6\times10^{-22}$, CI of the gap $[+6.0,+30.2]$), against 0.7 for the RegMean cache
+($p=0.53$, CI $[-5.4,+3.4]$). The prompts are short and their answer-determining features must be computed inside the prompt
+by expert-specific attention. Three analyses use this larger effect.
+
+\begin{table}[t]
+\centering\small
+\caption{Synthetic benchmark, confirm seeds ($n=800$).}
+\label{tab:synth}
+\begin{tabularx}{0.82\linewidth}{Yr}
+\toprule
+Arm & Acc. \\
+\midrule
+own expert reads the whole prompt & 78.9 \\
+RegMean model, decoding restricted to the union of all labels (exploratory) & 78.6 \\
+RegMean cache $\to$ own expert (router-free: 78.1, 100\% correct selection) & 78.1 \\
+average-merge cache $\to$ own expert & 70.1 \\
+average-merge cache with PReCache-style K/V correction & 68.9 \\
+base cache with PReCache-style K/V correction & 62.4 \\
+base-model cache $\to$ own expert & 60.9 \\
+wrong expert's cache $\to$ own expert & 59.4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{A per-expert K/V correction does not recover the loss.} We re-implemented the idea of PReCache
+\citep{jeon2026precache} from its description: base hidden states, with each cached key and value receiving the expert's LoRA
+k/v update (768 floats per token per expert, not propagated through layers). It gains 1.5 points over the plain base cache
+($p=0.11$, not significant), while the average-merge cache, with no per-expert storage, is 7.8 points ahead of it
+($p=5\times10^{-8}$); combining the two does not help ($-1.2$, $p=0.14$). A K/V-only patch on base hidden states cannot restore
+what the expert writes into the prefix residual stream, which a merged adapter changes directly. This is evidence about our
+re-implementation in our setting (q/k/v/o adapters of rank 16 on a 0.5B model), not about PReCache in its own (q/v adapters on
+8B models).
+
+\paragraph{How much must the expert re-read?} Increasing $k$ from 3 to 15 tokens (15\% to 76\% of the prompt; exploratory):
+with a base cache the expert must re-read about 76\% of the prompt to reach its own accuracy; with a RegMean cache 15\%
+suffices (Figure~\ref{fig:ksweep}). On real data $k$ barely matters (average-merge cache 72.0 / 72.1 / 73.0 at $k=1/3/5$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig/fig7_ksweep.pdf}
+\caption{Synthetic benchmark, exploratory: accuracy as the expert re-reads more trailing prompt tokens, by prefix encoder.}
+\label{fig:ksweep}
+\end{figure}
+
+\paragraph{A constrained merged model can tie the cache.} On this benchmark the label sets are disjoint and visually
+distinctive, the RegMean model is strong, and decoding it under the union of all label strings ties the shared cache (78.6
+vs 78.1; 87 vs 91 discordant items, $p=0.82$) with one forward pass. On real data the same comparison favours the cache by
+14.6 points at 0.5B and 3.7 at 1.5B (\S\ref{sec:real}--\ref{sec:scale}). The size of this advantage therefore depends on how
+good the merged model is as an answerer.
+
+\subsection{Caching only a shared document; 8-bit prefill}\label{sec:doc}
+
+A different split of the prompt: the document comes first in its own user turn and is the only cached part; the instruction,
+the assistant header and the answer always run under the expert, which therefore re-reads 23--62\% of the prompt. Only the
+document encoder varies, including versions whose transformer-block weights are rounded to 8 or 4 bits (per-channel
+round-to-nearest, with a real KV hand-off from the quantised model to the full-precision expert). The data are the same 8 real
+datasets, two seeds pooled, 3,200 paired items; the experts are trained on this document-first format.
+
+\begin{table}[t]
+\centering\small
+\caption{Document encoder; the expert reads the instruction and answers (Qwen2.5-0.5B, 3,200 paired items).}
+\label{tab:doc}
+\begin{tabular}{lrr}
+\toprule
+Document encoder & Acc. & vs.\ own \\
+\midrule
+the expert itself & 77.6 & --- \\
+average of the 8 experts, fp32 & 75.3 & $-2.2$ \\
+average of the 8 experts, 8-bit & 75.2 & $-2.4$ \\
+base model, 8-bit & 74.9 & $-2.7$ \\
+base model, fp32 & 74.6 & $-3.0$ \\
+base model, 4-bit (reported, not a hypothesis) & 61.6 & $-16.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+8-bit prefill is indistinguishable from full precision within one point (Table~\ref{tab:doc}): the 8-bit minus full-precision base encoder is $+0.25$ ($p=0.28$, CI
+$[-0.1,+0.6]$), and the same holds for the merged encoder ($-0.2$, CI $[-0.6,+0.2]$); both intervals lie inside the
+registered one-point margin. Latency and memory were not measured. A base document cache costs 2.97 points against a 3-point margin; the loss is significant
+($p=2\times10^{-7}$; 12 of 16 cells) and exceeds 3 points in 47\% of cluster resamples, so it passes the registered test only
+on the margin. The average-merge encoder is not significantly better than the base one ($+0.7$, $p=0.096$). When the expert
+re-reads the whole instruction turn, the choice of encoder matters little; with $k=3$ it matters (\S\ref{sec:real}). Documents
+here are short (27--226 characters), so nothing is claimed about long documents, and only weights were quantised.
+
+\subsection{Negative result: one-pass ensembles of label-skewed silo experts}\label{sec:silo}
+
+Can one prompt pass also serve an \emph{ensemble}? Each of 5 multi-class real tasks was split across $K=4$ silos by a per-class
+Dirichlet($\alpha=0.5$) draw, with one LoRA per silo, in two regimes: all silos use the dataset's label strings
+(\emph{shared}), or each silo has its own code book, known at inference (\emph{own}). The late-bound ensemble reads out all four
+silo experts over one prompt prefix and mixes their class probabilities. The prefix (base model, or a uniform average of the
+four adapters) was chosen on seed 0, and hypotheses were judged on seed 1 (1,000 items).
+
+\begin{table}[t]
+\centering\small
+\caption{Silo ensembles, confirm seed (1,000 items).}
+\label{tab:silo}
+\begin{tabular}{lrr}
+\toprule
+ & shared codes & own codes \\
+\midrule
+one LoRA trained on the pooled data (reference) & 80.4 & 80.4 \\
+full ensemble (each expert reads the whole prompt) & \textbf{72.2} & 56.3 \\
+best single silo per task (chosen with hindsight) & 69.4 & \textbf{62.0} \\
+late-bound ensemble, base prefix & 62.8 & 51.1 \\
+late-bound ensemble, averaged prefix (selected) & 64.6 & 43.0 \\
+uniform average of the four adapters & 56.1 & 21.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With shared codes the silos do need each other (the full ensemble is 18.2 points above the mean silo and 2.8 above the
+hindsight-best silo, $p=0.032$---a thin margin). The late-bound ensemble loses 7.6 points to the full ensemble
+($p=10^{-10}$; 21.5 on TREC), although it beats weight averaging by 8.5 (Table~\ref{tab:silo}). With own codes even the full
+ensemble is below the best single silo, and the late-bound ensemble loses 13.3 points. The failure does not depend on
+post-hoc choices (other prefix: $-9.4$; prior-corrected mixture: $-7.4$). The pre-stated reading applies: these experts must
+read the prompt themselves. Unlike \S\ref{sec:real}--\ref{sec:gen}, the experts here are weak, label-skewed views of one task
+whose probability mixture amplifies read-out errors, and the only merged prefix tested was a uniform average (RegMean was not
+a condition). We make no claim that late binding works for ensembles.
+
+%======================================================================
+\section{Discussion}
+
+The results support one asymmetry. Merging LoRA experts damages their ability to \emph{answer}---valid formats, within-task
+discrimination, complete entity lists---more than their ability to \emph{encode} a prompt that each expert then reads. Late
+binding exploits exactly this: on real classification and on generative tasks with no label set, a RegMean cache with expert
+read-out is within about one point of the experts, while the same merge used as a model is 15 points behind. The cost is one
+prompt pass plus $k$ tokens per expert, and no per-expert cache state.
+
+The advantage is concentrated in small models: from 0.5B to 1.5B the margin over a constrained merged model shrinks by 10.7
+points (CI $[-15.1,-6.5]$), and larger models were not tested. The advantage is not unconditional. A base-model cache is close to enough when the expert re-reads much of the prompt
+(\S\ref{sec:doc}) or when the model is larger (\S\ref{sec:scale}, outside KLUE-NLI), and a constrained merged model catches up
+with scale. If these trends continue, the case for a merged encoder at larger scale rests on prompts whose decisive features
+are computed across the prompt and on outputs with no label set; we tested the latter only at 0.5B. Ensembles of weak,
+overlapping experts do not survive the shared prompt pass (\S\ref{sec:silo}).
+
+\section{Limitations}\label{sec:limits}
+\begin{enumerate}
+\item \textbf{Scale.} Two sizes of one model family; the generative suite, the document cache and the silo ensembles only at
+  0.5B. The 1.5B run used bf16 and the 0.5B runs fp32, which confounds comparisons of levels across sizes (all hypotheses are
+  within-model).
+\item \textbf{Short outputs.} Classification labels, extractive spans and short entity lists (at most 48 new tokens); no
+  long-form generation.
+\item \textbf{The cache is not lossless at 0.5B} ($-1.3$ on real classification; $-2.5$ pooled over all four synthetic seeds,
+  where the dev seeds alone give $-4.2$). Effects vary across seeds, and with 16--20 cells per comparison the cluster intervals
+  are wide.
+\item \textbf{Router-free selection is defined for classification} (label-set probability mass); generative tasks used the
+  prompt's own expert.
+\item \textbf{Label sets are disjoint across experts} in every benchmark; overlapping label sets were not tested.
+\item \textbf{Cost} is counted in token forwards and stored floats, not wall-clock time, energy or serving-engine memory.
+\item \textbf{The PReCache-style baseline} is our re-implementation in a different configuration, not the authors' system.
+\item \textbf{No multi-task LoRA baseline.} We did not train a single LoRA jointly on the eight classification tasks (or the six
+  generative ones), which is the simplest alternative to merging experts; the only pooled-data reference is in the silo
+  experiment (\S\ref{sec:silo}). Stronger merges (TIES, DARE, Expert Merging) were also not compared.
+\item \textbf{Cost versus a router.} The 18\% saving is against running all experts; against one expert chosen by a perfect
+  router the shared cache costs 1.41 times as much (\S\ref{sec:method}).
+\item \textbf{Seeds.} Two seeds for each real-data suite, two confirm seeds for the generative suite, one for the silo ensembles.
+\end{enumerate}
+
+\section{Conclusion}
+A merged LoRA adapter is a poor answerer and a good reader. Using it only to encode the prompt once---RegMean on the LoRA
+updates, with Gram matrices from unlabeled prompts---and letting the right expert answer over that cache equals the experts'
+pooled accuracy on real classification at 1.5B, comes within 1.3 points at 0.5B, needs no router, and is indistinguishable from
+the experts on generative tasks where no constrained decoder exists, at under a fifth of the prompt computation of running every
+expert (1.41 times that of one perfectly routed expert). The advantage shrinks with model size and larger models were not tested.
+The hypotheses behind the real-data, generative, document-cache and silo results were registered with recorded hashes before
+they were tested, including the ones that failed; the synthetic experiments were not.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+%======================================================================
+\section{Pre-registration record}\label{app:prereg}
+
+Hashes are the first eight hexadecimal digits of each experiment script's SHA-256, recorded before its first full run.
+
+\begin{small}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm}YY}
+\toprule
+Experiment & Hypotheses & Outcome \\
+\midrule
+Real data, late binding (\texttt{76040b71}) & HRL.1 base cache within 3 points; HRL.2 merged $>$ base cache; HRL.3 router-free over the base cache; HRL.4 the shared cache does not hurt selection & HRL.2 held; HRL.1, HRL.3, HRL.4 failed \\
+Real data, RegMean cache (\texttt{7f75d172}) & HGR.1 within 3 points of own; HGR.2 $>$ base cache; HGR.3 $>$ average cache; HGR.4 router-free within 5 points; HGR.5 router-free $>$ union-constrained RegMean model; honesty check & HGR.1--5 held (HGR.5 had been predicted to tie); RegMean alone does not solve the benchmark \\
+Real data, RegMean cache, 1.5B (\texttt{2d4217ac}) & as above, same thresholds & all held; HGR.1 exact tie \\
+Generative experts (\texttt{fd1dfa26}; an earlier version \texttt{354647ff} was superseded before any result was read) & gate; HQ.1 cache $>$ RegMean model; HQ.2 within 3 points; HQ.3 $>$ base cache; HQ.4 average cache $>$ average model; two honesty checks & gate passed by 6 of 6 tasks; HQ.1--4 held; neither honesty check triggered \\
+Document cache (\texttt{8e1a9531}) & HD.1 base document cache within 3 points; HD.2 8-bit free; HD.3 merged encoder $>$ base; HD.4 merged encoder survives 8-bit & HD.1 held on the margin (2.97); HD.2, HD.4 held; HD.3 failed \\
+Silo ensembles (\texttt{a4328539}) & HE.1 silos need each other; HE.2 late-bound ensemble within 2 points of the full one; HE.3/4 versus weight averaging; HE.5 merged prefix $>$ base prefix & shared codes: HE.1, HE.4 held, HE.2, HE.5 failed; own codes: HE.3 held, HE.1, HE.2 failed, HE.5 reversed \\
+Synthetic late binding & HL.1--HL.6 & near-expert accuracy of the average cache (HL.3) and max-log-prob router-free selection (HL.6) failed; the rest held \\
+Synthetic RegMean cache & HG.1--HG.4, honesty check & held on the confirm seeds (HG.1 fails on the dev seeds; HG.3 only at item level) \\
+Synthetic PReCache-style correction & HP.1--HP.4 & HP.2 held; HP.1, HP.3, HP.4 failed \\
+Synthetic mechanism and CASH & HM.1--6, HS.1--8, H7.1--5 & see Appendix~\ref{app:cash}; the probe hypothesis (HM.4) failed \\
+Union-constrained baseline; $k$ sweep & none (exploratory) & reported as exploratory \\
+\bottomrule
+\end{tabularx}
+\end{small}
+
+\section{Constraint-amortized self-healing (CASH)}\label{app:cash}
+
+Given a merged adapter and the union of the experts' label vocabularies---no labels and no experts---CASH decodes unlabeled
+prompts under the label-set constraint, fine-tunes the merged adapter on its own constrained outputs (2 epochs, learning rate
+$10^{-4}$), and does so only if the free-generation validity rate on unlabeled prompts is below $\tau=0.9$. On three domains it
+lifts a linear merge from 31.3\% to 59.3\% ($p=5\times10^{-25}$). Across scaling cells on the confirm seeds the gated version
+improves the merge by 28.8 points on average and never hurts it (minimum $+0.0$ over 20 cells); at $N=10$, SVD
+43.0$\to$69.6 and linear 1.2$\to$54.9. In every confirm cell, however, CASH equals the merged model with constrained decoding:
+self-training amortises the constraint into the weights and adds no accuracy. RegMean, with no training and no labels, reaches
+73.3\% in free generation on the same seeds against CASH's 69.6\%. This negative finding motivated using the merge as a reader
+rather than repairing it as a speaker.
+
+\section{Reproducibility}\label{app:repro}
+
+Each experiment script carries its frozen hypotheses in its docstring; the recorded hashes, per-item results and the
+independent re-analysis code (which recomputes every number in this paper from the per-item outcomes, and re-scores every
+stored output of the generative suite) are kept with the experiment code. Code is available from the author on request.
+
+\end{document}

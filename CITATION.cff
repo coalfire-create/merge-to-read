@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Merge to Read, Route to Speak: Merged LoRA Adapters as Shared Prompt Encoders for Expert Read-out"
+authors:
+  - family-names: Lee
+    given-names: Jeonghan
+    affiliation: Myongji University
+    orcid: "https://orcid.org/0009-0002-3455-4776"
+license: Apache-2.0
+repository-code: "https://github.com/coalfire-create/merge-to-read"
+doi: 10.5281/zenodo.24654686
+date-released: 2026-11-29
+preferred-citation:
+  type: article
+  title: "Merge to Read, Route to Speak: Merged LoRA Adapters as Shared Prompt Encoders for Expert Read-out"
+  authors:
+    - family-names: Lee
+      given-names: Jeonghan
+      affiliation: Myongji University
+      orcid: "https://orcid.org/0009-0002-3455-4776"
+  doi: 10.5281/zenodo.24654686
+  year: 2026
+  publisher:
+    name: Zenodo

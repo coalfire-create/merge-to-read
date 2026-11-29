@@ -2,7 +2,24 @@
 
 Merged LoRA adapters as a shared prompt encoder: encode the prompt once with a merged (RegMean-style, cache-matching) adapter, then let only the last *k* prompt tokens and the generation run through the task expert — no training, no router.
 
-> Status: research code accompanying `paper/paper.md`. Local release candidate (proposed repository name: `merge-to-read`; Apache-2.0).
+**Jeonghan Lee** (이정한) · Myongji University · ORCID [0009-0002-3455-4776](https://orcid.org/0009-0002-3455-4776)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24654686.svg)](https://doi.org/10.5281/zenodo.24654686)
+
+- Paper (PDF, v2): [`paper/LeeJeonghan_MergeToRead_v2.pdf`](paper/LeeJeonghan_MergeToRead_v2.pdf) · LaTeX source: [`paper/arxiv/`](paper/arxiv/)
+- Archived on Zenodo: [10.5281/zenodo.24654686](https://doi.org/10.5281/zenodo.24654686) (all versions; v2 = 10.5281/zenodo.24654815)
+- arXiv (cs.CL): pending
+- Scale-up to Qwen2.5-7B-Instruct: pre-registered (`validation/cloud7b/PREREG_7B.md`), run in progress; results will be added here.
+
+### Results at a glance (Qwen2.5-0.5B / 1.5B, 8 English + Korean classification sets, 3,200 items, pre-registered)
+
+| Prompt cache read by the expert | gap to expert's own read (0.5B) |
+|---|---|
+| base-model cache | −6.4 |
+| uniform-average merged cache | −4.0 |
+| **RegMean merged cache (ours)** | **−1.3** (1.5B: 83.3 vs 83.3) |
+
+Router-free expert selection picks the right expert 99.6% of the time at 18% of the prompt compute of running all experts; on 6 generative tasks the method matches the experts (66.3 vs 66.9) and beats the merged model by +15.0 points.
 
 ## Install
 
@@ -61,12 +78,14 @@ All shipped scripts listed there are byte-identical to the hashed versions. `dat
 
 ```bibtex
 @misc{lee2026mergetoread,
-  title  = {Merge to Read, Route to Speak: Merged LoRA Adapters as Shared Prompt Encoders for Expert Read-out},
-  author = {Lee, Jeonghan},
-  year   = {2026},
-  note   = {Code: https://github.com/<user>/merge-to-read (set when published)}
+  title     = {Merge to Read, Route to Speak: Merged LoRA Adapters as Shared Prompt Encoders for Expert Read-out},
+  author    = {Lee, Jeonghan},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24654686},
+  url       = {https://doi.org/10.5281/zenodo.24654686}
 }
 ```
 
 ## Licence
-Code: Apache-2.0 (`LICENSE`, copyright in `NOTICE`). Models/datasets keep their own licences: `DATA_MODEL_LICENSES.md`.
+Code: Apache-2.0 (`LICENSE`, copyright in `NOTICE`). Paper PDF and LaTeX source: CC BY 4.0. Models/datasets keep their own licences: `DATA_MODEL_LICENSES.md`.
