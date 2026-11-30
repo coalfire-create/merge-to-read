@@ -65,7 +65,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "track1-distillation-merging" / "src"))
 from cash_latebind import Switch, argmax, free_gen, label_scores, load_lowrank, logsumexp  # noqa: E402
 from cash_scaling import domain_specs, first_label  # noqa: E402
-from common import DEVICE, chat, compare, load_model, load_tokenizer, prop, release_memory, save_json  # noqa: E402
+from common import DEVICE, DTYPE, chat, compare, load_model, load_tokenizer, prop, release_memory, save_json  # noqa: E402
 from peft_merging import merge_peft_adapters  # noqa: E402
 
 EXPERTS = HERE / "work" / "cash_scaling"
@@ -89,7 +89,7 @@ def cache_matching_merge(model, tok, sw: Switch, E: list[dict], specs: list[dict
     def capture(name):
         def fn(_mod, inp, _out):
             x = inp[0][state["mask"]].float()
-            state["G"][name] += x.T @ x
+            state["G"][name] += (x.T @ x).cpu()   # 7B run: accumulate on CPU (same fp32 sums), not GPU
         return fn
 
     handles = [mods[n].register_forward_hook(capture(n)) for n in names]
@@ -98,7 +98,7 @@ def cache_matching_merge(model, tok, sw: Switch, E: list[dict], specs: list[dict
     n_tok = 0
     for e, s in zip(E, specs):
         sw.set(e, e)
-        state["G"] = {n: torch.zeros(S_G[n].shape, device=DEVICE) for n in names}
+        state["G"] = {n: torch.zeros(S_G[n].shape) for n in names}
         prompts = [chat(p) for p, _ in s["unlab"]]
         for i in range(0, len(prompts), 16):
             enc = tok(prompts[i:i + 16], return_tensors="pt", padding=True).to(DEVICE)
@@ -113,11 +113,15 @@ def cache_matching_merge(model, tok, sw: Switch, E: list[dict], specs: list[dict
             S_WG[n] += (b @ a).cpu().double() @ g
     for h in handles:
         h.remove()
-    enc_ad, resid = {}, []
-    for n in names:
+    enc_ad, resid, eyes = {}, [], {}   # 7B run (2026-11-29): one shared identity per output size --
+    for n in names:                    # same values, so identical results; saves ~3 GB on a 24 GB GPU
         g = S_G[n] + 1e-6 * torch.eye(S_G[n].shape[0], dtype=torch.float64) * S_G[n].diagonal().mean()
         dW = torch.linalg.solve(g, S_WG[n].T).T
-        enc_ad[n] = (dW.float().to(DEVICE), torch.eye(dW.shape[0], device=DEVICE))
+        if dW.shape[0] not in eyes:
+            eyes[dW.shape[0]] = torch.eye(dW.shape[0], device=DEVICE, dtype=DTYPE)
+        # Stored directly in the model dtype: identical to the fp32 tensor cast once by Switch.set
+        # (no-op at float32), without keeping an fp32 copy on the GPU next to the cast one.
+        enc_ad[n] = (dW.float().to(device=DEVICE, dtype=DTYPE), eyes[dW.shape[0]])
         resid.append(float(dW.norm()))
     sw.set(None, None)
     return enc_ad, {"gram_tokens": n_tok, "mean_dW_norm": sum(resid) / len(resid)}

@@ -1,0 +1,1 @@
+{"n_prompts": 16, "max_abs_diff": 0.9375, "max_logit": 37.5, "bf16_spacing_at_max": 0.25, "top1_agree": 1.0}

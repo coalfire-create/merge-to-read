@@ -11,3 +11,21 @@ dacee45d7093c9048f67a1ccdc7a252bca3ac4226f5a7c2ec7af3126268586c7  genqa_data.py
 --- 2026-11-14 21:09:23 genqa v2 after peer review (gate on dev seed 0, confirm seeds 1-2, H0.a/H0.b, bs 8). v1 (354647ff) smoke stopped before its output was read; no full run of v1.
 fd1dfa26775221db626fa48c24f55a487f74e6a2bcb541c78307b7f049bd3680  genqa_latebind.py
 cash_regmean_real_scale.py  2d4217ac0f6d6c93d52b2cf86d8d4ee78a9c772765e51c062327517a01136fcc  (registered 2026-11-15, before any 1.5B late-binding result)
+36b4d01c1242ad5424329968ae13faac47ce31850914a6536487659f8b0a56da  cloud7b/PREREG_7B.md
+--- 2026-11-29 23:27:18 7B registration above written before any 7B run
+--- 2026-11-30 03:40:15 7B generative suite registration (before any 7B generative number)
+cdb44a419f667abac6c02422d93904bc144ca56c67bee7003c95925ca595326b  cloud7b/PREREG_GENQA_7B.md
+--- 2026-11-30 03:46:43 7B generative: runner wrapper + checks, registered before any 7B generative number
+741a2997c1bce4ee56aaaa5f9f344e66cacf1c1cc513194ceaa090086646f72e  cloud7b/PREREG_GENQA_7B.md
+a973835c23c4ecfb99cd8a05ef889449097326bf494c1597182373997b932bc1  genqa_latebind_scale.py
+f8d70fd1c861b4433d631a15de81e82f03ebb8979811f248447c282bb031f48b  impl_check_scale.py
+c420962eb484a3de07156e13085d3ea75eec69657d850351525acb546dbb8cb0  check_merge_equiv.py
+e2961e843edd5f84c6b73d5529bf2f58e7aac778d7da68c31a9e471537ad8854  cloud7b/run_genqa_7b.sh
+--- cash_regmean_cache.py versions (no registered hash; memory-only edit for 7B)
+7f09198b49b5bfdc92e12ac36f1350d0b704c755266d146e10fb5561688b9372  cash_regmean_cache.py.bak_pre7b
+4ddab7cfb6b0a614e7402065b1cd86eff830c0f648cad6cda248b5f9ba3b6a7a  cash_regmean_cache.py
+--- 2026-11-30 03:55:32 R0 saturation check (exploratory), registered before the number exists
+1dfd92e43520fec59725642e7644ecc25888349cc3c88ce3b73ee164adf204d8  cloud7b/PREREG_R0_SATURATION.md
+6bbb211df5fe04943f07d362f8bc54fb61639466973cb5769926f8e887fea954  r0_base_saturation.py
+--- 2026-11-30 04:11:34 H-ROLE (merged adapter capacity by role), registered before any H-ROLE number; hypotheses R1-R4 in the docstring
+6486ae1607cea4b8e4714f599489d5c698bf07eded1d56e084d5f86f77a5242f  hrole_capacity.py

@@ -1,0 +1,10 @@
+nsmc       base_cons=0.840 own=0.885 gap=-4.5 saturated=False
+klue_ynat  base_cons=0.470 own=0.755 gap=-28.5 saturated=False
+klue_nli   base_cons=0.625 own=0.858 gap=-23.3 saturated=False
+ag_news    base_cons=0.690 own=0.877 gap=-18.8 saturated=False
+sst2       base_cons=0.515 own=0.958 gap=-44.2 saturated=False
+trec       base_cons=0.540 own=0.882 gap=-34.2 saturated=False
+emotion    base_cons=0.420 own=0.677 gap=-25.8 saturated=False
+dbpedia    base_cons=0.630 own=0.978 gap=-34.8 saturated=False
+saturated 0/8 -> adapters still needed (reversal stands)
+saved ~/validation/results/r0_base_saturation_Qwen2.5-7B-Instruct.json

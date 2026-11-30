@@ -1,6 +1,6 @@
 # Models and datasets used — licences
 
-**Compiled from the maintainers' recollection of each upstream card, NOT yet re-verified against the live Hub pages. Re-check every row before publishing.** This repository ships no model weights and no dataset text (`validation/data/` and `paper/inputs/genqa_latebind.json` are deliberately excluded because they contain third-party text; rebuild with `validation/cash_real_data.py` and `validation/genqa_data.py`).
+**Compiled from the maintainers' recollection of each upstream card, NOT yet re-verified against the live Hub pages. Re-check every row before publishing.** This repository ships no model weights and no dataset text (`validation/data/` and `paper/inputs/genqa_latebind*.json` (0.5B and 7B) are deliberately excluded because they contain third-party text; rebuild with `validation/cash_real_data.py` and `validation/genqa_data.py`).
 
 | Resource | Used for | Licence (to verify) | Note |
 |---|---|---|---|

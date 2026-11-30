@@ -9,7 +9,8 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/coalfire-create/merge-to-read"
 doi: 10.5281/zenodo.24654686
-date-released: 2026-11-29
+version: "v3"
+date-released: 2026-11-30
 preferred-citation:
   type: article
   title: "Merge to Read, Route to Speak: Merged LoRA Adapters as Shared Prompt Encoders for Expert Read-out"

@@ -1,0 +1,341 @@
+\begin{thebibliography}{48}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen et~al.(2023)Chen, Ye, Wu, Zhuo, Ceze, and
+  Krishnamurthy]{chen2023punica}
+Lequn Chen, Zihao Ye, Yongji Wu, Danyang Zhuo, Luis Ceze, and Arvind
+  Krishnamurthy.
+\newblock Punica: {Multi-Tenant} {LoRA} serving.
+\newblock \emph{arXiv preprint arXiv:2310.18547}, 2023.
+
+\bibitem[Dhasade et~al.(2026)Dhasade, Kermarrec, Pavlovic, Petrescu, Pires,
+  Randl, and Vos]{dhasade2026lorauter}
+Akash Dhasade, Anne-Marie Kermarrec, Igor Pavlovic, Diana Petrescu, Rafael
+  Pires, Mathis Randl, and Martijn~de Vos.
+\newblock Effective {LoRA} adapter routing using task representations.
+\newblock \emph{arXiv preprint arXiv:2601.21795}, 2026.
+
+\bibitem[Evans et~al.(2026)Evans, Etheridge, Roberts, and
+  Tanner]{outputproj2026}
+Bethan Evans, Benjamin Etheridge, Stephen Roberts, and Jared Tanner.
+\newblock Model merging by output-space projection.
+\newblock \emph{arXiv preprint arXiv:2605.29101}, 2026.
+
+\bibitem[Greenewald et~al.(2025)Greenewald, Lastras, Parnell, Shah, Popa,
+  Zizzo, Gunasekara, Rawat, and Cox]{greenewald2025alora}
+Kristjan Greenewald, Luis Lastras, Thomas Parnell, Vraj Shah, Lucian Popa,
+  Giulio Zizzo, Chulaka Gunasekara, Ambrish Rawat, and David Cox.
+\newblock Activated {LoRA}: Fine-tuned {LLMs} for intrinsics.
+\newblock \emph{arXiv preprint arXiv:2504.12397}, 2025.
+
+\bibitem[Heo et~al.(2026)Heo, Shafipour, Zhao, Golub, Kamani, Borkar, Chandran,
+  Zardoshti, and Rouhani]{crossmodelkv2026}
+Taekyung Heo, Rasoul Shafipour, Ritchie Zhao, Maximilian Golub, Mohammad~Mahdi
+  Kamani, Ritika Borkar, Makesh~Tarun Chandran, Pantea Zardoshti, and
+  Bita~Darvish Rouhani.
+\newblock Cross-model kv cache transfer in llm families: A closed-form linear
+  mapping for prefill reuse.
+\newblock \emph{arXiv preprint arXiv:2608.03893}, 2026.
+
+\bibitem[Holm(1979)]{holm1979}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
+
+\bibitem[Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: {Low-Rank} adaptation of large language models.
+\newblock \emph{arXiv preprint arXiv:2106.09685}, 2021.
+\newblock ICLR 2022.
+
+\bibitem[Ilharco et~al.(2022)Ilharco, Ribeiro, Wortsman, Gururangan, Schmidt,
+  Hajishirzi, and Farhadi]{ilharco2023taskarithmetic}
+Gabriel Ilharco, Marco~Tulio Ribeiro, Mitchell Wortsman, Suchin Gururangan,
+  Ludwig Schmidt, Hannaneh Hajishirzi, and Ali Farhadi.
+\newblock Editing models with task arithmetic.
+\newblock \emph{arXiv preprint arXiv:2212.04089}, 2022.
+\newblock ICLR 2023.
+
+\bibitem[Jeon et~al.(2026{\natexlab{a}})Jeon, Ha, and Kim]{jeon2026lragent}
+Hyesung Jeon, Hyeongju Ha, and Jae-Joon Kim.
+\newblock {LRAgent}: Efficient {KV} cache sharing for {Multi-LoRA} {LLM}
+  agents.
+\newblock \emph{arXiv preprint arXiv:2602.01053}, 2026{\natexlab{a}}.
+\newblock ICML 2026.
+
+\bibitem[Jeon et~al.(2026{\natexlab{b}})Jeon, Ha, and Kim]{jeon2026precache}
+Hyesung Jeon, Hyeongju Ha, and Jae-Joon Kim.
+\newblock {PReCache}: Efficient {KV} cache sharing for {Multi-LoRA} agents via
+  {Low-Rank} precomputation and neutral reconstruction.
+\newblock \emph{arXiv preprint arXiv:2609.34054}, 2026{\natexlab{b}}.
+
+\bibitem[Jin et~al.(2022)Jin, Ren, Preotiuc-Pietro, and Cheng]{jin2023regmean}
+Xisen Jin, Xiang Ren, Daniel Preotiuc-Pietro, and Pengxiang Cheng.
+\newblock Dataless knowledge fusion by merging weights of language models.
+\newblock \emph{arXiv preprint arXiv:2212.09849}, 2022.
+\newblock ICLR 2023.
+
+\bibitem[Jung et~al.(2024)Jung, Lee, Han, and Hong]{jung2024symerge}
+Aecheon Jung, Seunghwan Lee, Dongyoon Han, and Sungeun Hong.
+\newblock {SyMerge}: From {Non-Interference} to synergistic merging via
+  {Single-Layer} adaptation.
+\newblock \emph{arXiv preprint arXiv:2412.19098}, 2024.
+\newblock ICML 2026.
+
+\bibitem[Lee et~al.(2025)Lee, Das, Gupta, and Gummadi]{lee2025logo}
+Seungeon Lee, Soumi Das, Manish Gupta, and Krishna~P. Gummadi.
+\newblock {LoRA} on the go: Instance-level dynamic {LoRA} selection and
+  merging.
+\newblock \emph{arXiv preprint arXiv:2511.07129}, 2025.
+\newblock ACL 2026.
+
+\bibitem[Li et~al.(2025)Li, Greenewald, Parnell, and
+  Azizan]{li2025aloraserving}
+Allison Li, Kristjan Greenewald, Thomas Parnell, and Navid Azizan.
+\newblock Efficient {Multi-Adapter} {LLM} serving via {Cross-Model} {KV-Cache}
+  reuse with activated {LoRA}.
+\newblock \emph{arXiv preprint arXiv:2512.17910}, 2025.
+
+\bibitem[Li and Roth(2002)]{li2002trec}
+Xin Li and Dan Roth.
+\newblock Learning question classifiers.
+\newblock In \emph{Proceedings of COLING}, 2002.
+
+\bibitem[Li et~al.(2026)Li, Jiang, Zhao, and Li]{universalkv2026}
+Yi~Li, Dongming Jiang, Yi~Zhao, and Bingzhe Li.
+\newblock A universal context-reuse layer for cross-model kv sharing.
+\newblock \emph{arXiv preprint arXiv:2608.30963}, 2026.
+
+\bibitem[Lim et~al.(2019)Lim, Kim, and Lee]{lim2019korquad}
+Seungyoung Lim, Myungji Kim, and Jooyoul Lee.
+\newblock {KorQuAD1.0}: Korean {QA} dataset for machine reading comprehension.
+\newblock \emph{arXiv preprint arXiv:1909.07005}, 2019.
+
+\bibitem[Liu et~al.(2024)Liu, Huang, Yao, Feng, Gu, Du, Li, Cheng, Jiang, Lu,
+  Musuvathi, and Choukse]{liu2024droidspeak}
+Yuhan Liu, Yuyang Huang, Jiayi Yao, Shaoting Feng, Zhuohan Gu, Kuntai Du,
+  Hanchen Li, Yihua Cheng, Junchen Jiang, Shan Lu, Madan Musuvathi, and Esha
+  Choukse.
+\newblock {DroidSpeak}: {KV} cache sharing for {Cross-LLM} communication and
+  {Multi-LLM} serving.
+\newblock \emph{arXiv preprint arXiv:2411.02820}, 2024.
+
+\bibitem[McNemar(1947)]{mcnemar1947}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
+
+\bibitem[Nguyen et~al.(2025)Nguyen, Huu-Tien, Suzuki, and
+  Nguyen]{nguyen2025regmeanpp}
+The-Hai Nguyen, Dang Huu-Tien, Takeshi Suzuki, and Le-Minh Nguyen.
+\newblock Regmean++: Enhancing effectiveness and generalization of regression
+  mean for model merging.
+\newblock \emph{arXiv preprint arXiv:2508.03121}, 2025.
+
+\bibitem[Ostapenko et~al.(2024)Ostapenko, Su, Ponti, Charlin, Roux, Pereira,
+  Caccia, and Sordoni]{ostapenko2024arrow}
+Oleksiy Ostapenko, Zhan Su, Edoardo~Maria Ponti, Laurent Charlin, Nicolas~Le
+  Roux, Matheus Pereira, Lucas Caccia, and Alessandro Sordoni.
+\newblock Towards modular {LLMs} by building and reusing a library of {LoRAs}.
+\newblock \emph{arXiv preprint arXiv:2405.11157}, 2024.
+\newblock ICML 2024.
+
+\bibitem[Pan et~al.(2017)Pan, Zhang, May, Nothman, Knight, and
+  Ji]{pan2017wikiann}
+Xiaoman Pan, Boliang Zhang, Jonathan May, Joel Nothman, Kevin Knight, and Heng
+  Ji.
+\newblock Cross-lingual name tagging and linking for 282 languages.
+\newblock In \emph{Proceedings of ACL}, 2017.
+
+\bibitem[Park(2016)]{park2016nsmc}
+Lucy Park.
+\newblock {NSMC}: Naver sentiment movie corpus.
+\newblock \url{https://github.com/e9t/nsmc}, 2016.
+
+\bibitem[Park et~al.(2021)Park, Moon, Kim, Cho, Han, Park, Song, Kim, Song, Oh,
+  Lee, Oh, Lyu, Jeong, Lee, Seo, Lee, Kim, Lee, Jang, Do, Kim, Lim, Lee, Park,
+  Shin, Kim, Park, Oh, Ha, and Cho]{park2021klue}
+Sungjoon Park, Jihyung Moon, Sungdong Kim, Won~Ik Cho, Jiyoon Han, Jangwon
+  Park, Chisung Song, Junseong Kim, Yongsook Song, Taehwan Oh, Joohong Lee,
+  Juhyun Oh, Sungwon Lyu, Younghoon Jeong, Inkwon Lee, Sangwoo Seo, Dongjun
+  Lee, Hyunwoo Kim, Myeonghwa Lee, Seongbo Jang, Seungwon Do, Sunkyoung Kim,
+  Kyungtae Lim, Jongwon Lee, Kyumin Park, Jamin Shin, Seonghyun Kim, Lucy Park,
+  Alice Oh, Jung-Woo Ha, and Kyunghyun Cho.
+\newblock {KLUE}: Korean language understanding evaluation.
+\newblock \emph{arXiv preprint arXiv:2105.09680}, 2021.
+\newblock NeurIPS 2021 Datasets and Benchmarks.
+
+\bibitem[Qu and Horvath(2024)]{qu2024vanishing}
+Xingyu Qu and Samuel Horvath.
+\newblock Vanishing feature: Diagnosing model merging and beyond.
+\newblock \emph{arXiv preprint arXiv:2402.05966}, 2024.
+
+\bibitem[Qu et~al.(2026)Qu, Lu, Chen, Wang, and Lin]{cachebridge2026}
+Xingyu Qu, Siyuan Lu, Zhiyu Chen, Sheng Wang, and Tao Lin.
+\newblock Cachebridge: Efficient cross-model kv transfer for multi-model llm
+  serving.
+\newblock \emph{arXiv preprint arXiv:2609.00891}, 2026.
+
+\bibitem[{Qwen Team}(2024)]{qwen2024qwen25}
+{Qwen Team}.
+\newblock {Qwen2.5} technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024.
+
+\bibitem[Rajpurkar et~al.(2016)Rajpurkar, Zhang, Lopyrev, and
+  Liang]{rajpurkar2016squad}
+Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang.
+\newblock {SQuAD}: 100,000+ questions for machine comprehension of text.
+\newblock \emph{arXiv preprint arXiv:1606.05250}, 2016.
+\newblock EMNLP 2016.
+
+\bibitem[Rajput(2026)]{rajput2026sharedprefix}
+Dushyant Rajput.
+\newblock {Shared-Prefix} {KV} reuse across standard {LoRA} adapters: Quality
+  and serving tradeoffs.
+\newblock \emph{arXiv preprint arXiv:2609.17109}, 2026.
+
+\bibitem[Saravia et~al.(2018)Saravia, Liu, Huang, Wu, and
+  Chen]{saravia2018carer}
+Elvis Saravia, Hsien-Chi~Toby Liu, Yen-Hao Huang, Junlin Wu, and Yi-Shin Chen.
+\newblock {CARER}: Contextualized affect representations for emotion
+  recognition.
+\newblock In \emph{Proceedings of EMNLP}, 2018.
+
+\bibitem[Sarkar et~al.(2026)Sarkar, Mitra, Huang, Kundu, and
+  Beerel]{rarecache2026}
+Sreetama Sarkar, Saptarshi Mitra, Sitao Huang, Souvik Kundu, and Peter~A.
+  Beerel.
+\newblock Rarecache: Bridging the gap in cross-model kv cache reuse via rank
+  disagreement-based selective recomputation.
+\newblock \emph{arXiv preprint arXiv:2610.11358}, 2026.
+
+\bibitem[Sharma et~al.(2026)Sharma, Padala, and Subramanian]{darts2026}
+Aaryan~Ajay Sharma, Sai~Nishanth Padala, and Seganrasan Subramanian.
+\newblock Darts: Decoder-aware representation tuning via surgery for model
+  merging.
+\newblock \emph{arXiv preprint arXiv:2608.28547}, 2026.
+
+\bibitem[Sheng et~al.(2023)Sheng, Cao, Li, Hooper, Lee, Yang, Chou, Zhu, Zheng,
+  Keutzer, Gonzalez, and Stoica]{sheng2023slora}
+Ying Sheng, Shiyi Cao, Dacheng Li, Coleman Hooper, Nicholas Lee, Shuo Yang,
+  Christopher Chou, Banghua Zhu, Lianmin Zheng, Kurt Keutzer, Joseph~E.
+  Gonzalez, and Ion Stoica.
+\newblock {S-LoRA}: Serving thousands of concurrent {LoRA} adapters.
+\newblock \emph{arXiv preprint arXiv:2311.03285}, 2023.
+
+\bibitem[Shi et~al.(2026)Shi, Zheng, and Lou]{kvsharearena2026}
+Xi~Shi, Mengxin Zheng, and Qian Lou.
+\newblock Kvsharearena: Kv-cache reuse across contexts and model checkpoints.
+\newblock \emph{arXiv preprint arXiv:2609.10266}, 2026.
+
+\bibitem[Socher et~al.(2013)Socher, Perelygin, Wu, Chuang, Manning, Ng, and
+  Potts]{socher2013sst}
+Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher~D. Manning,
+  Andrew Ng, and Christopher Potts.
+\newblock Recursive deep models for semantic compositionality over a sentiment
+  treebank.
+\newblock In \emph{Proceedings of EMNLP}, 2013.
+
+\bibitem[Tjong Kim~Sang and De~Meulder(2003)]{tjongkimsang2003conll}
+Erik~F. Tjong Kim~Sang and Fien De~Meulder.
+\newblock Introduction to the {CoNLL-2003} shared task: {Language-Independent}
+  named entity recognition.
+\newblock \emph{arXiv preprint arXiv:cs/0306050}, 2003.
+\newblock CoNLL 2003.
+
+\bibitem[Wang et~al.(2026)Wang, Ren, and Gui]{wang2026forkkv}
+Shao Wang, Rui Ren, and Lin Gui.
+\newblock {ForkKV}: Scaling {Multi-LoRA} agent serving via {Copy-on-Write}
+  disaggregated {KV} cache.
+\newblock \emph{arXiv preprint arXiv:2604.06370}, 2026.
+
+\bibitem[Wang et~al.(2025)Wang, Gu, Zhang, Zhou, Yan, and
+  Xie]{wang2025mergingscalinglaws}
+Yuanyi Wang, Yanggan Gu, Yiming Zhang, Qi~Zhou, Zhaoyi Yan, and Congkai Xie.
+\newblock Model merging scaling laws in large language models.
+\newblock \emph{arXiv preprint arXiv:2509.24244}, 2025.
+
+\bibitem[Woo et~al.(2026{\natexlab{a}})Woo, Kil, Kim, Kim, Kim, Seo, Lee, Jo,
+  Ryu, Park, Kwon, and Lee]{woo2026icarus}
+Sunghyeon Woo, Jaeeun Kil, Hoseung Kim, Minsub Kim, Joonghoon Kim, Ahreum Seo,
+  Sungjae Lee, Minjung Jo, Jiwon Ryu, Baeseong Park, Se~Jung Kwon, and Dongsoo
+  Lee.
+\newblock {ICaRus}: Identical cache reuse for efficient multi model inference.
+\newblock \emph{arXiv preprint arXiv:2603.13281}, 2026{\natexlab{a}}.
+\newblock ICLR 2026.
+
+\bibitem[Woo et~al.(2026{\natexlab{b}})Woo, Kim, Shim, Jo, Jeong, Lee, Kim,
+  Lee, Ryu, Park, Kwon, and Lee]{woo2026prefillshare}
+Sunghyeon Woo, Hoseung Kim, Sunghwan Shim, Minjung Jo, Hyunjoon Jeong, Jeongtae
+  Lee, Joonghoon Kim, Sungjae Lee, Jiwon Ryu, Baeseong Park, Se~Jung Kwon, and
+  Dongsoo Lee.
+\newblock {PrefillShare}: A shared prefill module for {KV} reuse in {Multi-LLM}
+  disaggregated serving.
+\newblock \emph{arXiv preprint arXiv:2602.12029}, 2026{\natexlab{b}}.
+
+\bibitem[Xu et~al.(2025)Xu, Li, and Zhang]{xu2025prodistill}
+Jing Xu, Jiazheng Li, and Jingzhao Zhang.
+\newblock Scalable model merging with progressive layer-wise distillation.
+\newblock \emph{arXiv preprint arXiv:2502.12706}, 2025.
+\newblock ICML 2025.
+
+\bibitem[Yadav et~al.(2023)Yadav, Tam, Choshen, Raffel, and
+  Bansal]{yadav2023ties}
+Prateek Yadav, Derek Tam, Leshem Choshen, Colin Raffel, and Mohit Bansal.
+\newblock {TIES-Merging}: Resolving interference when merging models.
+\newblock \emph{arXiv preprint arXiv:2306.01708}, 2023.
+\newblock NeurIPS 2023.
+
+\bibitem[Yadav et~al.(2024)Yadav, Vu, Lai, Chronopoulou, Faruqui, and
+  Bansal]{yadav2024mergingscale}
+Prateek Yadav, Tu~Vu, Jonathan Lai, Alexandra Chronopoulou, Manaal Faruqui, and
+  Mohit Bansal.
+\newblock What matters for model merging at scale?
+\newblock \emph{arXiv preprint arXiv:2410.03617}, 2024.
+
+\bibitem[Yang et~al.(2023)Yang, Wang, Shen, Liu, Guo, Wang, and
+  Tao]{yang2024adamerging}
+Enneng Yang, Zhenyi Wang, Li~Shen, Shiwei Liu, Guibing Guo, Xingwei Wang, and
+  Dacheng Tao.
+\newblock {AdaMerging}: Adaptive model merging for {Multi-Task} learning.
+\newblock \emph{arXiv preprint arXiv:2310.02575}, 2023.
+\newblock ICLR 2024.
+
+\bibitem[Yang et~al.(2024{\natexlab{a}})Yang, Shen, Wang, Guo, Chen, Wang, and
+  Tao]{yang2024surgery}
+Enneng Yang, Li~Shen, Zhenyi Wang, Guibing Guo, Xiaojun Chen, Xingwei Wang, and
+  Dacheng Tao.
+\newblock Representation surgery for {Multi-Task} model merging.
+\newblock \emph{arXiv preprint arXiv:2402.02705}, 2024{\natexlab{a}}.
+\newblock ICML 2024.
+
+\bibitem[Yang et~al.(2024{\natexlab{b}})Yang, Shen, Wang, Guo, Wang, Cao,
+  Zhang, and Tao]{yang2024surgeryv2}
+Enneng Yang, Li~Shen, Zhenyi Wang, Guibing Guo, Xingwei Wang, Xiaocun Cao, Jie
+  Zhang, and Dacheng Tao.
+\newblock Surgeryv2: Bridging the gap between model merging and multi-task
+  learning with deep representation surgery.
+\newblock \emph{arXiv preprint arXiv:2410.14389}, 2024{\natexlab{b}}.
+
+\bibitem[Zhang et~al.(2015)Zhang, Zhao, and LeCun]{zhang2015charcnn}
+Xiang Zhang, Junbo Zhao, and Yann LeCun.
+\newblock Character-level convolutional networks for text classification.
+\newblock \emph{arXiv preprint arXiv:1509.01626}, 2015.
+\newblock NeurIPS 2015.
+
+\bibitem[Zuo et~al.(2026)Zuo, Wang, Jurayj, Fleshman, and
+  Durme]{zuo2026rethinking}
+Chunsheng Zuo, Liaoyaqi Wang, William Jurayj, William Fleshman, and
+  Benjamin~Van Durme.
+\newblock Rethinking {LoRA} memory through the lens of {KV} cache compression.
+\newblock \emph{arXiv preprint arXiv:2606.05698}, 2026.
+
+\end{thebibliography}

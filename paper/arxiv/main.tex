@@ -41,9 +41,13 @@ against an expert reading the whole prompt, an averaged-adapter cache 4.0, and a
 updates 1.3 (95\% CI 0.1 to 2.7); on Qwen2.5-1.5B its pooled accuracy equals the experts' (83.3\% vs 83.3\%). A router-free
 selector picks the right expert for 99.6\% of prompts, at 18\% of the prompt computation of running every expert, but 1.41
 times that of one perfectly routed expert. Used as an ordinary model, the same merge trails the router-free encoder by 14.6
-points even when decoded under the correct label set (3.7 at 1.5B), so the advantage is concentrated in small models. On six
+points even when decoded under the correct label set (3.7 at 1.5B). On Qwen2.5-7B the RegMean cache is still within 0.7 points
+of the experts, but its gain over a base cache is no longer significant after correction, and the constrained merged model
+overtakes router-free selection by 2.7 points: the accuracy advantage over merging is a small-model effect that reverses with
+scale, and at 7B what remains is the cost argument. On six
 generative tasks with no label set, the RegMean cache is indistinguishable from the experts (66.3\% vs 66.9\% exact match)
-and leads the merged model by 15.0 points. A synthetic benchmark (no recorded hashes) locates the loss of base-cache reuse in
+and leads the merged model by 15.0 points; at 7B it still matches them (76.6\% vs 76.5\%), but the merged model alone comes
+within 2.7 points, most of it on one task. A synthetic benchmark (no recorded hashes) locates the loss of base-cache reuse in
 the prefix residual stream: a per-expert K/V correction does not recover it, a merged encoder does. We report every pre-
 registered outcome, including the failures: a base cache is not enough on real data, and late binding does not preserve the
 gain of label-skewed silo ensembles.
@@ -73,17 +77,20 @@ continuing under the expert is exact, so one cache serves every expert (\S\ref{s
 \begin{itemize}
 \item \textbf{Late binding over a merged prefix cache} for standard LoRA experts, with a cache-matching merge (RegMean on the
   LoRA updates) as the encoder and a router-free selector. No training and no per-expert cache state (\S\ref{sec:method}).
-\item \textbf{Real-data evidence} on 8 datasets in two languages and two model sizes: the RegMean cache is within 1.3 points
-  of the experts at 0.5B and equals them in pooled accuracy at 1.5B, while a base cache loses 6.4 and 4.0 points (\S\ref{sec:real}--\ref{sec:scale}).
+\item \textbf{Real-data evidence} on 8 datasets in two languages and three model sizes: the RegMean cache is within 1.3 points
+  of the experts at 0.5B, equals them in pooled accuracy at 1.5B and is within 0.7 points at 7B, while a base cache loses 6.4,
+  4.0 and 1.7 points (\S\ref{sec:real}--\ref{sec:scale}).
 \item \textbf{The merged adapter reads better than it answers:} used as a model, even with the correct label set, the same
   merge is 14.6 points behind the router-free shared encoder (15.0 behind the shared encoder with the correct expert answering)
   on real classification, and 15.0 points behind on generative tasks with no
-  label set (\S\ref{sec:real}, \S\ref{sec:gen}).
+  label set, both at 0.5B (\S\ref{sec:real}, \S\ref{sec:gen}); the classification gap closes with scale and reverses at 7B
+  (\S\ref{sec:scale}), and the generative gap falls to 2.7 points at 7B (\S\ref{sec:gen}).
 \item \textbf{Locating the loss:} a per-expert K/V correction on a base cache does not recover the base-cache loss, while a
   merged encoder does, so the loss lies in the prefix residual stream (\S\ref{sec:synthetic}).
 \item \textbf{A pre-registered protocol}---for the real-data, generative, document-cache and silo experiments, hypotheses and decision
   rules frozen in code with recorded hashes before each run (the synthetic experiments have no recorded hashes), failures reported, every result re-computed by an independent analysis---and three negative or boundary results:
-  base-cache reuse is not enough on real data, the margin over a constrained merged model shrinks with scale, and late binding
+  base-cache reuse is not enough on real data at small scale, the margin over a constrained merged model shrinks with scale and
+  reverses at 7B (on generative tasks it falls from 15.0 to 2.7), and late binding
   fails for ensembles of label-skewed silo experts (\S\ref{sec:silo}).
 \end{itemize}
 
@@ -198,8 +205,8 @@ so uninformative); constrained decoding shows the merged adapter still beats the
 %======================================================================
 \section{Experimental protocol}\label{sec:protocol}
 
-\paragraph{Models.} Qwen2.5-0.5B-Instruct \citep{qwen2024qwen25} in fp32 unless stated; Qwen2.5-1.5B-Instruct in bf16 for the
-scale replication. Experts are LoRA adapters of rank 16 on q/k/v/o (scaling 32), trained with AdamW at learning rate
+\paragraph{Models.} Qwen2.5-0.5B-Instruct \citep{qwen2024qwen25} in fp32 unless stated; Qwen2.5-1.5B-Instruct and
+Qwen2.5-7B-Instruct in bf16 for the scale replications (0.5B and 1.5B on Apple-silicon MPS, 7B on one NVIDIA L4). Experts are LoRA adapters of rank 16 on q/k/v/o (scaling 32), trained with AdamW at learning rate
 $3\times10^{-4}$ on 200 items for 3 epochs. Decoding is greedy.
 
 \paragraph{Benchmarks.} \emph{Real classification:} NSMC \citep{park2016nsmc}, KLUE-YNAT and KLUE-NLI \citep{park2021klue}
@@ -225,7 +232,8 @@ a (seed, dataset) cell are not independent, we also report cluster-bootstrap 95\
 cells (10,000 resamples) and the number of cells each arm wins; Holm correction \citep{holm1979} is applied over the
 directional tests of each experiment. Every reported number was recomputed from the stored per-item outcomes by analysis code
 written separately from the experiment code; all accuracies and $p$-values matched, and for the generative suite every stored
-output was re-scored with an independently written scorer (no disagreements).
+output was re-scored with an independently written scorer (no disagreements at 0.5B; at 7B, 2 of 28,800, both an output that repeats the gold entity until
+it is cut off at 48 tokens, which the recorded scorer accepts and ours rejects; no conclusion changes).
 
 %======================================================================
 \section{Results}
@@ -291,7 +299,7 @@ caches help not because they carry the right expert's features specifically, but
 encoding so that every expert can read it. KLUE-NLI is at chance even for its own expert at 0.5B (35.8\%); excluding it
 changes no conclusion (RegMean cache $-1.5$, CI $[-2.9,-0.1]$).
 
-\subsection{Scale: Qwen2.5-1.5B}\label{sec:scale}
+\subsection{Scale: Qwen2.5-1.5B and 7B}\label{sec:scale}
 
 The same protocol, hypotheses and thresholds were re-registered and run on Qwen2.5-1.5B-Instruct with experts retrained on
 that backbone (Table~\ref{tab:scale}; Figure~\ref{fig:real}, right). All hypotheses hold, and by the pre-stated reading the
@@ -301,20 +309,21 @@ $[+1.0,+6.0]$), and router-free selection is correct for 99.2\% of prompts.
 
 \begin{table}[t]
 \centering\small
-\caption{The real-data RegMean protocol at two model sizes (3,200 paired items each). CI: cluster-bootstrap 95\% interval of
-the 1.5B difference to the expert.}
+\caption{The real-data RegMean protocol at three model sizes (3,200 paired items each). Differences are to the expert reading
+the whole prompt; CI: cluster-bootstrap 95\% interval over the 16 (seed, dataset) cells.}
 \label{tab:scale}
-\begin{tabularx}{\linewidth}{Yrrrr}
+\begin{tabularx}{\linewidth}{Yrrrrrr}
 \toprule
-Arm & 0.5B & 1.5B & 1.5B vs.\ own & CI \\
+Arm & 0.5B & 1.5B & 7B & 1.5B vs.\ own & 7B vs.\ own & 7B CI \\
 \midrule
-own expert reads the whole prompt & 76.1 & 83.3 & --- & \\
-RegMean cache $\to$ own expert & 74.8 & \textbf{83.3} & $0.0$ ($p=1.0$) & $[-1.2,+1.1]$ \\
-RegMean cache, router-free & 74.4 & 82.7 & $-0.6$ ($p=0.10$) & $[-1.8,+0.5]$ \\
-average-merge cache $\to$ own expert & 72.1 & 80.0 & $-3.3$ & \\
-base-model cache $\to$ own expert & 69.7 & 79.3 & $-4.0$ & \\
-RegMean model, correct-dataset labels & 59.8 & 79.0 & $-4.3$ & \\
-RegMean model, free generation & 45.8 & 66.5 & $-16.8$ & $[-30.8,-5.6]$ \\
+own expert reads the whole prompt & 76.1 & 83.3 & 85.9 & --- & --- & \\
+RegMean cache $\to$ own expert & 74.8 & \textbf{83.3} & \textbf{85.2} & $0.0$ & $-0.7$ ($p=0.025$) & $[-1.9,+0.2]$ \\
+RegMean cache, router-free & 74.4 & 82.7 & 82.7 & $-0.6$ & $-3.2$ ($p=5\mathrm{e}{-16}$) & $[-5.6,-1.1]$ \\
+average-merge cache $\to$ own expert & 72.1 & 80.0 & 84.6 & $-3.3$ & $-1.3$ & \\
+base-model cache $\to$ own expert & 69.7 & 79.3 & 84.2 & $-4.0$ & $-1.7$ & \\
+RegMean model, correct-dataset labels & 59.8 & 79.0 & 85.3 & $-4.3$ & $-0.5$ & \\
+RegMean model, union of all labels & 59.8 & 79.0 & 85.4 & $-4.3$ & $-0.5$ & \\
+RegMean model, free generation & 45.8 & 66.5 & 82.9 & $-16.8$ & $-2.9$ & $[-5.7,-0.5]$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -327,6 +336,27 @@ in this prompt format. Without it a base cache costs 1.7 points (CI $[-3.6,-0.0]
 (CI $[+0.8,+6.7]$; from 15.0 to 4.3 with the correct expert answering; paired across sizes the shrinkage is $-10.7$ points, CI
 $[-15.1,-6.5]$), because the 1.5B RegMean model under a label constraint is much stronger (79.0\%). Its free generation
 still breaks the output interface (66.5\%; TREC 10.2\%), so against an unconstrained merge the cache remains far ahead.
+
+\paragraph{Qwen2.5-7B.} The protocol was registered a third time (same script and thresholds; experts retrained on the 7B
+backbone) and run once (Table~\ref{tab:scale}). Four of the six registered outcomes keep their 1.5B verdict, two do not, and
+the reading changes. \emph{Held:} the RegMean cache is within the 3-point margin of the experts ($-0.7$, $p=0.025$, CI
+$[-1.9,+0.2]$; 6 cells better, 6 worse); it beats the base cache under the registered test ($+1.0$, $p=0.031$), but not after
+Holm correction over the directional tests ($p=0.063$; CI $[-0.5,+2.7]$), and the whole gain is KLUE-NLI (own 85.8, base cache
+78.2, RegMean cache 86.8; without it $-0.1$); router-free selection stays within 5 points ($-3.2$), with correct selection
+falling to 96.1\% (81.0\% on AG News and 82.5\% on Emotion in seed 1); the honesty check holds ($-2.9$). \emph{Failed:} the RegMean
+cache does not beat the average-merge cache ($+0.6$, $p=0.10$), and router-free selection does not beat the union-constrained
+RegMean model---the merged model is ahead by 2.7 points ($p=2\times10^{-10}$, CI $[-4.5,-1.3]$; the router-free encoder wins none of
+the 16 cells, loses 12 and ties 4). With the correct expert answering, the shared cache and the constrained merged model tie (85.2 vs 85.3).
+The trend of \S\ref{sec:scale} therefore continues past zero: the gap to a constrained merged model is $+14.6$, $+3.7$ and
+$-2.7$ points at 0.5B, 1.5B and 7B. At 7B the merged model also answers well without a constraint (82.9\%, $-2.9$; at 1.5B
+$-16.8$). The reversal is not a ceiling effect of the benchmark: decoded under each dataset's own label set, the 7B base model
+with no adapter is 4.5 to 44.2 points below the experts on all eight datasets (exploratory check with a reading rule written
+before the number existed; saturation would have required $\ge6$ of 8 within 3 points). That merged models improve with base-model size and that differences between merging methods fade at scale is
+known \citep{yadav2024mergingscale,wang2025mergingscalinglaws}; our 7B result reproduces this trend for the merged model
+rather than discovering it. Those studies measure the merge used as a model; what our runs add is that, as the merge stops
+breaking, the asymmetry that motivates late binding---a merge that reads well but answers badly---disappears in this
+setup with eight experts. What survives at 7B is the cost argument against running every expert, which a single merged model
+answers even more cheaply.
 
 \subsection{No label set: generative experts}\label{sec:gen}
 
@@ -379,6 +409,21 @@ KLUE-MRC and KLUE locations the merged model's content matches the cache's and i
 who answers matters more than which cache is read: the cache type spans 63.4--66.3, the answering model 51.3--66.3. A wrong
 expert's cache is worse than the base cache here ($-5.4$, CI $[-12.0,-0.7]$), driven by KorQuAD encoded under the KLUE-MRC
 expert (35.5 vs 60.2): a foreign expert's prefix can actively mislead.
+
+\paragraph{Qwen2.5-7B.} The suite was registered again for 7B (same script, data and thresholds; bf16 on one NVIDIA L4, through
+a wrapper that only casts the LoRA factors to the run dtype, Appendix~\ref{app:repro}), with two predictions written down
+in advance: HQ.2 would hold; HQ.1 was uncertain, with a much smaller margin than at 0.5B. All six tasks passed the gate (by 27
+to 82 points). On the confirm seeds (2,400 paired items) all four hypotheses hold: the RegMean cache equals the experts (76.6
+vs 76.5, $+0.1$, $p=0.91$, CI $[-0.6,+0.8]$), leads the RegMean model by 2.7 points ($p=2\times10^{-7}$, CI $[+0.2,+6.8]$;
+7 of 12 cells ahead, 3 behind) and the base cache by 1.7 ($p=0.002$, CI $[+0.2,+3.6]$), and the average cache leads the average
+model by 30.9. The first honesty check, however, also triggers: the RegMean model alone is within 3 points of the experts
+(73.9 vs 76.5). As registered for this case, at 7B a merge alone is nearly enough for these tasks, and the shared cache's
+accuracy role over it is small. The 7B merged model keeps the task's own output format (validity 99.96\%; strict equals lenient), so
+the six points of format mixing at 0.5B are almost gone; the gap sits mostly in one task, CoNLL organisations (65.0 vs 78.5),
+the task with the largest content gap at 0.5B, where the merged model also mixes list separators. Ignoring separators (post
+hoc) the gap is 1.8 points (CI $[+0.2,+4.0]$; CoNLL 70.5 vs 78.5), and over the other five tasks the cache is only 0.6 points
+ahead. As in
+classification, the answering deficit that late binding repairs is mostly a small-model effect.
 
 \subsection{Where the loss lives (synthetic benchmark)}\label{sec:synthetic}
 
@@ -511,18 +556,26 @@ binding exploits exactly this: on real classification and on generative tasks wi
 read-out is within about one point of the experts, while the same merge used as a model is 15 points behind. The cost is one
 prompt pass plus $k$ tokens per expert, and no per-expert cache state.
 
-The advantage is concentrated in small models: from 0.5B to 1.5B the margin over a constrained merged model shrinks by 10.7
-points (CI $[-15.1,-6.5]$), and larger models were not tested. The advantage is not unconditional. A base-model cache is close to enough when the expert re-reads much of the prompt
-(\S\ref{sec:doc}) or when the model is larger (\S\ref{sec:scale}, outside KLUE-NLI), and a constrained merged model catches up
-with scale. If these trends continue, the case for a merged encoder at larger scale rests on prompts whose decisive features
-are computed across the prompt and on outputs with no label set; we tested the latter only at 0.5B. Ensembles of weak,
+The advantage is a small-model effect: from 0.5B to 1.5B the margin over a constrained merged model shrinks by 10.7
+points (CI $[-15.1,-6.5]$), and at 7B it reverses ($-2.7$), because the 7B merge answers almost as well as the experts. At 7B
+the shared cache remains near-lossless for the correct expert ($-0.7$), but a single merged model is as accurate and cheaper,
+so late binding is worth its cost there only if one expert's exact behaviour must be preserved. The advantage is not unconditional. A base-model cache is close to enough when the expert re-reads much of the prompt
+(\S\ref{sec:doc}) or when the model is larger (\S\ref{sec:scale}; at 7B the base cache is within 1.7 points and all of the
+merged encoder's gain over it comes from KLUE-NLI), and a constrained merged model catches up with scale and overtakes
+router-free selection at 7B. Outputs with no label set follow the same course: the 15-point lead of 0.5B is 2.7 points at 7B, where the merged model
+keeps every output format and loses content mainly on one task. Nor did we find that the reader role tolerates more experts:
+a registered test of whether, as more experts are merged, the merge loses accuracy faster as an answerer than as a reader
+(0.5B, synthetic domains, $N$ from 2 to 10) stopped at its own early-stop rule, with the merged cache 3.9 points \emph{behind}
+the constrained merged model at $N=10$ on the dev seeds (Appendix~\ref{app:prereg}). Ensembles of weak,
 overlapping experts do not survive the shared prompt pass (\S\ref{sec:silo}).
 
 \section{Limitations}\label{sec:limits}
 \begin{enumerate}
-\item \textbf{Scale.} Two sizes of one model family; the generative suite, the document cache and the silo ensembles only at
-  0.5B. The 1.5B run used bf16 and the 0.5B runs fp32, which confounds comparisons of levels across sizes (all hypotheses are
-  within-model).
+\item \textbf{Scale.} Three sizes of one model family, and one run per size; the generative suite at 0.5B and 7B only, the document
+  cache and the silo ensembles only at 0.5B. At 7B, bf16 rounding makes the hook implementation differ from the reference
+  implementation by up to 0.52 logits (Appendix~\ref{app:repro}). The
+  0.5B runs used fp32 on MPS, the 1.5B run bf16 on MPS and the 7B run bf16 on CUDA, which confounds comparisons of levels across
+  sizes (all hypotheses are within-model).
 \item \textbf{Short outputs.} Classification labels, extractive spans and short entity lists (at most 48 new tokens); no
   long-form generation.
 \item \textbf{The cache is not lossless at 0.5B} ($-1.3$ on real classification; $-2.5$ pooled over all four synthetic seeds,
@@ -546,7 +599,9 @@ A merged LoRA adapter is a poor answerer and a good reader. Using it only to enc
 updates, with Gram matrices from unlabeled prompts---and letting the right expert answer over that cache equals the experts'
 pooled accuracy on real classification at 1.5B, comes within 1.3 points at 0.5B, needs no router, and is indistinguishable from
 the experts on generative tasks where no constrained decoder exists, at under a fifth of the prompt computation of running every
-expert (1.41 times that of one perfectly routed expert). The advantage shrinks with model size and larger models were not tested.
+expert (1.41 times that of one perfectly routed expert). The advantage does not survive scale: at 7B the cache is still within
+0.7 points of the experts, but a constrained merged model is 2.7 points ahead of router-free selection, and on generative
+tasks the merged model alone comes within 2.7 points of the cache.
 The hypotheses behind the real-data, generative, document-cache and silo results were registered with recorded hashes before
 they were tested, including the ones that failed; the synthetic experiments were not.
 
@@ -555,11 +610,12 @@ they were tested, including the ones that failed; the synthetic experiments were
 
 \appendix
 %======================================================================
+\clearpage
 \section{Pre-registration record}\label{app:prereg}
 
 Hashes are the first eight hexadecimal digits of each experiment script's SHA-256, recorded before its first full run.
 
-\begin{small}
+\begin{footnotesize}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm}YY}
 \toprule
 Experiment & Hypotheses & Outcome \\
@@ -567,17 +623,20 @@ Experiment & Hypotheses & Outcome \\
 Real data, late binding (\texttt{76040b71}) & HRL.1 base cache within 3 points; HRL.2 merged $>$ base cache; HRL.3 router-free over the base cache; HRL.4 the shared cache does not hurt selection & HRL.2 held; HRL.1, HRL.3, HRL.4 failed \\
 Real data, RegMean cache (\texttt{7f75d172}) & HGR.1 within 3 points of own; HGR.2 $>$ base cache; HGR.3 $>$ average cache; HGR.4 router-free within 5 points; HGR.5 router-free $>$ union-constrained RegMean model; honesty check & HGR.1--5 held (HGR.5 had been predicted to tie); RegMean alone does not solve the benchmark \\
 Real data, RegMean cache, 1.5B (\texttt{2d4217ac}) & as above, same thresholds & all held; HGR.1 exact tie \\
+Real data, RegMean cache, 7B (\texttt{2d4217ac}; registration note \texttt{36b4d01c}) & as above, same thresholds & HGR.1, HGR.2 (raw $p$; not after Holm), HGR.4 and the honesty check held; HGR.3 failed; HGR.5 failed and reversed \\
 Generative experts (\texttt{fd1dfa26}; an earlier version \texttt{354647ff} was superseded before any result was read) & gate; HQ.1 cache $>$ RegMean model; HQ.2 within 3 points; HQ.3 $>$ base cache; HQ.4 average cache $>$ average model; two honesty checks & gate passed by 6 of 6 tasks; HQ.1--4 held; neither honesty check triggered \\
+Generative experts, 7B (\texttt{fd1dfa26}, wrapper \texttt{a973835c}, note \texttt{741a2997}) & as above, same thresholds; predicted: HQ.2 holds, HQ.1 uncertain & gate passed by 6 of 6 tasks; HQ.1--4 held; the first honesty check triggered (RegMean model within 3 points) \\
+Reader vs answerer capacity, synthetic, 0.5B (\texttt{6486ae16}) & R1 cache $\ge$ constrained merged model $+5$ at $N=10$; R2 gap $\le2$ at $N=2$; R3 cache within 3 of own at $N=10$; R4 a 7B follow-up; early stop if the dev-seed gap at $N=10$ is below 2 & stopped on the dev seeds ($-3.9$ at $N=10$); confirm seeds and R4 not run; dropped \\
 Document cache (\texttt{8e1a9531}) & HD.1 base document cache within 3 points; HD.2 8-bit free; HD.3 merged encoder $>$ base; HD.4 merged encoder survives 8-bit & HD.1 held on the margin (2.97); HD.2, HD.4 held; HD.3 failed \\
 Silo ensembles (\texttt{a4328539}) & HE.1 silos need each other; HE.2 late-bound ensemble within 2 points of the full one; HE.3/4 versus weight averaging; HE.5 merged prefix $>$ base prefix & shared codes: HE.1, HE.4 held, HE.2, HE.5 failed; own codes: HE.3 held, HE.1, HE.2 failed, HE.5 reversed \\
 Synthetic late binding & HL.1--HL.6 & near-expert accuracy of the average cache (HL.3) and max-log-prob router-free selection (HL.6) failed; the rest held \\
 Synthetic RegMean cache & HG.1--HG.4, honesty check & held on the confirm seeds (HG.1 fails on the dev seeds; HG.3 only at item level) \\
 Synthetic PReCache-style correction & HP.1--HP.4 & HP.2 held; HP.1, HP.3, HP.4 failed \\
 Synthetic mechanism and CASH & HM.1--6, HS.1--8, H7.1--5 & see Appendix~\ref{app:cash}; the probe hypothesis (HM.4) failed \\
-Union-constrained baseline; $k$ sweep & none (exploratory) & reported as exploratory \\
+Union-constrained baseline; $k$ sweep; 7B base-model saturation check (\texttt{6bbb211d}) & none (exploratory) & reported as exploratory \\
 \bottomrule
 \end{tabularx}
-\end{small}
+\end{footnotesize}
 
 \section{Constraint-amortized self-healing (CASH)}\label{app:cash}
 
@@ -593,8 +652,26 @@ rather than repairing it as a speaker.
 
 \section{Reproducibility}\label{app:repro}
 
+\paragraph{Deviation for the 7B run.} To fit the 7B merge on a 24\,GB GPU, two lines of the imported merge module
+(\texttt{cash\_regmean\_cache.py}, which has no recorded hash) were changed before the run: Gram matrices are accumulated on
+the CPU instead of the GPU (the same fp32 sums), and the merged LoRA updates are stored in the run dtype with one identity matrix
+shared per output size (the same values the original code produced after its cast). The registered experiment script
+(\texttt{2d4217ac}) was unchanged and its hash was checked by the run script. A smoke run preceded the full run; its numbers were
+not used.
+
+\paragraph{Deviations and checks for the 7B generative run.} The registered generative script (\texttt{fd1dfa26}) cannot run
+in bf16 as is (its hooks multiply bf16 activations by fp32 LoRA factors), so it was run, unchanged, through a wrapper
+(\texttt{a973835c}) that casts the factors to the run dtype, the same cast used for the 1.5B and 7B classification runs;
+this was declared before the run. Two checks preceded it. The memory-only edit of the merge module leaves the merge unchanged:
+on Qwen2.5-0.5B in fp32, the merged factors of the pre-edit and current versions differ by at most 0.0 over all 96 adapted
+maps. The three implementation checks on the 7B model (bf16, CUDA) give maximum logit differences of 0.52 (reference adapter
+implementation vs.\ our hooks), 0.0 (masked vs.\ shortcut prefix) and 0.25 (cached vs.\ recomputed prefix), at logit
+magnitudes up to 38, where the bf16 spacing is 0.25. This is above the $5\times10^{-2}$ tolerance met in fp32, and is
+reported as measured; on 16 prompts the top-1 token agreed in every case.
+
 Each experiment script carries its frozen hypotheses in its docstring; the recorded hashes, per-item results and the
 independent re-analysis code (which recomputes every number in this paper from the per-item outcomes, and re-scores every
-stored output of the generative suite) are kept with the experiment code. Code is available from the author on request.
+stored output of the generative suite) are released with the experiment code at
+\url{https://github.com/coalfire-create/merge-to-read}.
 
 \end{document}

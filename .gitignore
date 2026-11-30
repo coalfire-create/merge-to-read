@@ -5,3 +5,5 @@ validation/logs/
 validation/data/
 models/
 .venv/
+validation/results/genqa_latebind*.json
+paper/inputs/genqa_latebind*.json
