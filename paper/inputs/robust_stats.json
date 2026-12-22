@@ -1,0 +1,2116 @@
+{
+ "cls 0.5B": {
+  "HGR.1 RegMean cache vs own": {
+   "a": 76.125,
+   "b": 74.78125,
+   "diff": -1.34375,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.0020485721433264174,
+   "cell_boot_ci": [
+    -2.65625,
+    -0.06250000000000001
+   ],
+   "item_p": 0.005307837103558426,
+   "dataset_t_ci": [
+    -2.9155134041975153,
+    0.22801340419751548
+   ],
+   "dataset_flip_p": 0.0859375,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 6,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    -1.0,
+    -1.6875
+   ]
+  },
+  "HGR.2 RegMean vs base cache": {
+   "a": 69.71875,
+   "b": 74.78125,
+   "diff": 5.0625,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 4.540292907918448e-15,
+   "cell_boot_ci": [
+    2.28125,
+    7.968749999999999
+   ],
+   "item_p": 1.2547023586018776e-11,
+   "dataset_t_ci": [
+    0.40270774739757886,
+    9.722292252602422
+   ],
+   "dataset_flip_p": 0.0546875,
+   "n_datasets": 8,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 2,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    5.4375,
+    4.6875
+   ]
+  },
+  "HGR.3 RegMean vs average cache": {
+   "a": 72.09375,
+   "b": 74.78125,
+   "diff": 2.6875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 5.470417300538478e-07,
+   "cell_boot_ci": [
+    1.25,
+    4.09375
+   ],
+   "item_p": 4.234525129639672e-06,
+   "dataset_t_ci": [
+    0.6404373090156712,
+    4.734562690984329
+   ],
+   "dataset_flip_p": 0.0234375,
+   "n_datasets": 8,
+   "datasets_b_ahead": 7,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    3.0,
+    2.375
+   ]
+  },
+  "HGR.4 router-free vs own": {
+   "a": 76.125,
+   "b": 74.4375,
+   "diff": -1.6875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.00017723598006826218,
+   "cell_boot_ci": [
+    -3.0625000000000004,
+    -0.28125
+   ],
+   "item_p": 0.000603339106874135,
+   "dataset_t_ci": [
+    -3.3918860746481476,
+    0.01688607464814762
+   ],
+   "dataset_flip_p": 0.0546875,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 6,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -1.375,
+    -2.0
+   ]
+  },
+  "HGR.5 router-free vs union-constrained RegMean model": {
+   "a": 59.8125,
+   "b": 74.4375,
+   "diff": 14.625,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 3.5556664831485693e-71,
+   "cell_boot_ci": [
+    10.500000000000002,
+    18.59375
+   ],
+   "item_p": 3.714169331288926e-45,
+   "dataset_t_ci": [
+    7.833133925601075,
+    21.416866074398925
+   ],
+   "dataset_flip_p": 0.015625,
+   "n_datasets": 8,
+   "datasets_b_ahead": 7,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    14.4375,
+    14.8125
+   ]
+  },
+  "base cache vs own": {
+   "a": 76.125,
+   "b": 69.71875,
+   "diff": -6.406249999999999,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 2.2493618795041667e-18,
+   "cell_boot_ci": [
+    -9.625,
+    -3.1875
+   ],
+   "item_p": 9.520050082215352e-14,
+   "dataset_t_ci": [
+    -10.924876929539828,
+    -1.8876230704601715
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 6,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -6.4375,
+    -6.375
+   ]
+  }
+ },
+ "cls 1.5B": {
+  "HGR.1 RegMean cache vs own": {
+   "a": 83.28125,
+   "b": 83.28125,
+   "diff": 0.0,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 1.0,
+   "cell_boot_ci": [
+    -1.1562500000000002,
+    1.09375
+   ],
+   "item_p": 1.0,
+   "dataset_t_ci": [
+    -1.835713976411104,
+    1.835713976411104
+   ],
+   "dataset_flip_p": 1.0,
+   "n_datasets": 8,
+   "datasets_b_ahead": 4,
+   "datasets_b_behind": 4,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    0.0625,
+    -0.0625
+   ]
+  },
+  "HGR.2 RegMean vs base cache": {
+   "a": 79.28125,
+   "b": 83.28125,
+   "diff": 4.0,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 6.331091083469139e-14,
+   "cell_boot_ci": [
+    1.3437500000000002,
+    7.375000000000001
+   ],
+   "item_p": 1.0697466982598293e-10,
+   "dataset_t_ci": [
+    -1.1280871848353469,
+    9.128087184835348
+   ],
+   "dataset_flip_p": 0.0234375,
+   "n_datasets": 8,
+   "datasets_b_ahead": 7,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    5.125,
+    2.875
+   ]
+  },
+  "HGR.3 RegMean vs average cache": {
+   "a": 80.03125,
+   "b": 83.28125,
+   "diff": 3.25,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 3.8058361606666795e-12,
+   "cell_boot_ci": [
+    0.96875,
+    5.96875
+   ],
+   "item_p": 1.223234984889434e-09,
+   "dataset_t_ci": [
+    -1.14550330128744,
+    7.64550330128744
+   ],
+   "dataset_flip_p": 0.09375,
+   "n_datasets": 8,
+   "datasets_b_ahead": 5,
+   "datasets_b_behind": 2,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    4.0,
+    2.5
+   ]
+  },
+  "HGR.4 router-free vs own": {
+   "a": 83.28125,
+   "b": 82.65625,
+   "diff": -0.625,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.10291318499743204,
+   "cell_boot_ci": [
+    -1.84375,
+    0.46875000000000006
+   ],
+   "item_p": 0.12310010498485673,
+   "dataset_t_ci": [
+    -2.2669124954006694,
+    1.0169124954006696
+   ],
+   "dataset_flip_p": 0.421875,
+   "n_datasets": 8,
+   "datasets_b_ahead": 3,
+   "datasets_b_behind": 5,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    -0.1875,
+    -1.0625
+   ]
+  },
+  "HGR.5 router-free vs union-constrained RegMean model": {
+   "a": 79.0,
+   "b": 82.65625,
+   "diff": 3.65625,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 2.546490002884647e-10,
+   "cell_boot_ci": [
+    0.8125000000000002,
+    6.6875
+   ],
+   "item_p": 9.506794826089994e-08,
+   "dataset_t_ci": [
+    -0.5058076105551006,
+    7.818307610555101
+   ],
+   "dataset_flip_p": 0.015625,
+   "n_datasets": 8,
+   "datasets_b_ahead": 7,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    5.4375,
+    1.875
+   ]
+  },
+  "base cache vs own": {
+   "a": 83.28125,
+   "b": 79.28125,
+   "diff": -4.0,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 1.7474563484253757e-11,
+   "cell_boot_ci": [
+    -7.656250000000001,
+    -1.0000000000000002
+   ],
+   "item_p": 1.1821416569984108e-08,
+   "dataset_t_ci": [
+    -9.934739176959486,
+    1.9347391769594857
+   ],
+   "dataset_flip_p": 0.1171875,
+   "n_datasets": 8,
+   "datasets_b_ahead": 3,
+   "datasets_b_behind": 5,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -5.0625,
+    -2.9375
+   ]
+  }
+ },
+ "cls 7B": {
+  "HGR.1 RegMean cache vs own": {
+   "a": 85.875,
+   "b": 85.15625,
+   "diff": -0.71875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.02499073659259803,
+   "cell_boot_ci": [
+    -1.9062500000000002,
+    0.21874999999999997
+   ],
+   "item_p": 0.03785172996867792,
+   "dataset_t_ci": [
+    -2.6389919016983256,
+    1.2014919016983259
+   ],
+   "dataset_flip_p": 0.6875,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 5,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    -1.125,
+    -0.3125
+   ]
+  },
+  "HGR.2 RegMean vs base cache": {
+   "a": 84.1875,
+   "b": 85.15625,
+   "diff": 0.96875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.03142191449014978,
+   "cell_boot_ci": [
+    -0.5,
+    2.6875000000000004
+   ],
+   "item_p": 0.060009432485057315,
+   "dataset_t_ci": [
+    -1.7018417371478187,
+    3.6393417371478187
+   ],
+   "dataset_flip_p": 0.6875,
+   "n_datasets": 8,
+   "datasets_b_ahead": 4,
+   "datasets_b_behind": 3,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    0.125,
+    1.8124999999999998
+   ]
+  },
+  "HGR.3 RegMean vs average cache": {
+   "a": 84.59375,
+   "b": 85.15625,
+   "diff": 0.5625,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.10461305811126677,
+   "cell_boot_ci": [
+    -0.09374999999999999,
+    1.28125
+   ],
+   "item_p": 0.13887241193463956,
+   "dataset_t_ci": [
+    -0.49587692095088465,
+    1.6208769209508846
+   ],
+   "dataset_flip_p": 0.28125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 5,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    0.3125,
+    0.8125
+   ]
+  },
+  "HGR.4 router-free vs own": {
+   "a": 85.875,
+   "b": 82.6875,
+   "diff": -3.1875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 4.794567003338202e-16,
+   "cell_boot_ci": [
+    -5.59375,
+    -1.09375
+   ],
+   "item_p": 2.921312048230129e-14,
+   "dataset_t_ci": [
+    -6.970684370444479,
+    0.5956843704444794
+   ],
+   "dataset_flip_p": 0.0859375,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 6,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -2.3125,
+    -4.0625
+   ]
+  },
+  "HGR.5 router-free vs union-constrained RegMean model": {
+   "a": 85.40625,
+   "b": 82.6875,
+   "diff": -2.71875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 2.3960182267251723e-10,
+   "cell_boot_ci": [
+    -4.468750000000001,
+    -1.3437500000000002
+   ],
+   "item_p": 3.1510398856249094e-09,
+   "dataset_t_ci": [
+    -4.854398072082862,
+    -0.5831019279171383
+   ],
+   "dataset_flip_p": 0.015625,
+   "n_datasets": 8,
+   "datasets_b_ahead": 0,
+   "datasets_b_behind": 7,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -1.625,
+    -3.8125
+   ]
+  },
+  "base cache vs own": {
+   "a": 85.875,
+   "b": 84.1875,
+   "diff": -1.6875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.0004494692464447649,
+   "cell_boot_ci": [
+    -3.5312500000000004,
+    -0.03124999999999994
+   ],
+   "item_p": 0.0019562633692702448,
+   "dataset_t_ci": [
+    -4.576549812323939,
+    1.2015498123239388
+   ],
+   "dataset_flip_p": 0.3125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 4,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -1.25,
+    -2.125
+   ]
+  }
+ },
+ "joint 0.5B": {
+  "HJ.1 joint vs own": {
+   "a": 76.125,
+   "b": 73.53125,
+   "diff": -2.59375,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.001431142073154302,
+   "cell_boot_ci": [
+    -6.562499999999999,
+    1.2812499999999998
+   ],
+   "item_p": 0.0037491557361867996,
+   "dataset_t_ci": [
+    -8.209663147377999,
+    3.0221631473779986
+   ],
+   "dataset_flip_p": 0.3046875,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 6,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -4.0,
+    -1.1875
+   ]
+  },
+  "HJ.2 router-free RegMean vs joint": {
+   "a": 73.53125,
+   "b": 74.4375,
+   "diff": 0.9062499999999999,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.29025605596227483,
+   "cell_boot_ci": [
+    -2.5007812499999993,
+    4.157031249999989
+   ],
+   "item_p": 0.35108477448859465,
+   "dataset_t_ci": [
+    -4.277437876015909,
+    6.089937876015909
+   ],
+   "dataset_flip_p": 0.6953125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 4,
+   "datasets_b_behind": 4,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    2.625,
+    -0.8125
+   ]
+  },
+  "HJ.3 joint vs RegMean cache": {
+   "a": 74.78125,
+   "b": 73.78125,
+   "diff": -1.0,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.12659399626492837,
+   "cell_boot_ci": [
+    -2.34375,
+    0.34374999999999994
+   ],
+   "item_p": 0.17737922287209396,
+   "dataset_t_ci": [
+    -3.096015375547273,
+    1.0960153755472728
+   ],
+   "dataset_flip_p": 0.3125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 5,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -0.8750000000000001,
+    -1.125
+   ]
+  }
+ },
+ "joint 1.5B": {
+  "HJ.1 joint vs own": {
+   "a": 83.28125,
+   "b": 81.96875,
+   "diff": -1.3125,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.03290865989991189,
+   "cell_boot_ci": [
+    -3.03125,
+    0.15625
+   ],
+   "item_p": 0.049928176173402276,
+   "dataset_t_ci": [
+    -3.227249964033962,
+    0.602249964033962
+   ],
+   "dataset_flip_p": 0.125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 5,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -2.5625,
+    -0.0625
+   ]
+  },
+  "HJ.2 router-free RegMean vs joint": {
+   "a": 81.96875,
+   "b": 82.65625,
+   "diff": 0.6875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.2900596801985414,
+   "cell_boot_ci": [
+    -1.5625,
+    3.0937499999999996
+   ],
+   "item_p": 0.33706235537300167,
+   "dataset_t_ci": [
+    -2.4758162818346414,
+    3.8508162818346414
+   ],
+   "dataset_flip_p": 0.6953125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 3,
+   "datasets_b_behind": 5,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    2.375,
+    -1.0
+   ]
+  },
+  "HJ.3 joint vs RegMean cache": {
+   "a": 83.28125,
+   "b": 82.375,
+   "diff": -0.9062499999999999,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.052509218244991336,
+   "cell_boot_ci": [
+    -2.0007812499999997,
+    0.09375000000000004
+   ],
+   "item_p": 0.061668077601036826,
+   "dataset_t_ci": [
+    -2.2604707239896,
+    0.44797072398960003
+   ],
+   "dataset_flip_p": 0.1328125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 6,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    -1.125,
+    -0.6875
+   ]
+  }
+ },
+ "gen 0.5B": {
+  "HQ.1 RegMean cache vs RegMean model": {
+   "a": 51.29166666666667,
+   "b": 66.29166666666667,
+   "diff": 15.0,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 7.659355040399736e-66,
+   "cell_boot_ci": [
+    7.415625000000002,
+    23.41666666666667
+   ],
+   "item_p": 2.1536623730293244e-45,
+   "dataset_t_ci": [
+    -0.641520491990768,
+    30.641520491990768
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    16.25,
+    13.750000000000002
+   ]
+  },
+  "HQ.2 RegMean cache vs own": {
+   "a": 66.91666666666667,
+   "b": 66.29166666666667,
+   "diff": -0.625,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 0.32818195960323343,
+   "cell_boot_ci": [
+    -1.7916666666666667,
+    0.5000000000000001
+   ],
+   "item_p": 0.3885249326091216,
+   "dataset_t_ci": [
+    -2.8058954255336426,
+    1.5558954255336426
+   ],
+   "dataset_flip_p": 0.5,
+   "n_datasets": 6,
+   "datasets_b_ahead": 3,
+   "datasets_b_behind": 3,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    -0.25,
+    -1.0
+   ]
+  },
+  "HQ.3 RegMean vs base cache": {
+   "a": 63.375,
+   "b": 66.29166666666667,
+   "diff": 2.9166666666666665,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 3.044060513307376e-06,
+   "cell_boot_ci": [
+    1.875,
+    4.125
+   ],
+   "item_p": 3.945091539634982e-05,
+   "dataset_t_ci": [
+    1.0491822587266701,
+    4.784151074606663
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    3.5000000000000004,
+    2.3333333333333335
+   ]
+  },
+  "base cache vs own": {
+   "a": 66.91666666666667,
+   "b": 63.375,
+   "diff": -3.5416666666666665,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 2.801733770339822e-06,
+   "cell_boot_ci": [
+    -4.958333333333334,
+    -2.2500000000000004
+   ],
+   "item_p": 7.036129790482753e-05,
+   "dataset_t_ci": [
+    -5.97703953959935,
+    -1.1062937937339834
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 0,
+   "datasets_b_behind": 6,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -3.75,
+    -3.3333333333333335
+   ]
+  }
+ },
+ "answers 0.5B": {
+  "FA.1 changed: base minus RegMean": {
+   "a": 17.083333333333332,
+   "b": 25.666666666666664,
+   "diff": 8.583333333333334,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 1.888221417340616e-31,
+   "cell_boot_ci": [
+    5.958333333333334,
+    11.208333333333332
+   ],
+   "item_p": 2.4788388729498555e-26,
+   "dataset_t_ci": [
+    3.7437773153459935,
+    13.422889351320674
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    9.75,
+    7.416666666666667
+   ]
+  },
+  "FA.2 changed: average minus RegMean": {
+   "a": 17.083333333333332,
+   "b": 22.791666666666664,
+   "diff": 5.708333333333333,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 3.036066260451673e-24,
+   "cell_boot_ci": [
+    4.083333333333333,
+    7.416666666666667
+   ],
+   "item_p": 1.004777103754736e-20,
+   "dataset_t_ci": [
+    2.4507835685679593,
+    8.965883098098708
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    6.083333333333334,
+    5.333333333333334
+   ]
+  },
+  "FA.4 lost: base minus RegMean": {
+   "a": 4.583333333333333,
+   "b": 8.541666666666666,
+   "diff": 3.958333333333333,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 3.4235122949020383e-15,
+   "cell_boot_ci": [
+    2.875,
+    5.125
+   ],
+   "item_p": 1.9117807502346242e-12,
+   "dataset_t_ci": [
+    2.0779927917694065,
+    5.83867387489726
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    4.666666666666667,
+    3.25
+   ]
+  }
+ },
+ "gen 1.5B": {
+  "HQ.1 RegMean cache vs RegMean model": {
+   "a": 62.583333333333336,
+   "b": 73.29166666666667,
+   "diff": 10.708333333333334,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 1.9795341632367695e-44,
+   "cell_boot_ci": [
+    1.5416666666666667,
+    23.209374999999984
+   ],
+   "item_p": 5.364028601694151e-33,
+   "dataset_t_ci": [
+    -11.538351208059916,
+    32.955017874726586
+   ],
+   "dataset_flip_p": 0.125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 4,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    13.5,
+    7.916666666666666
+   ]
+  },
+  "HQ.2 RegMean cache vs own": {
+   "a": 73.91666666666666,
+   "b": 73.29166666666667,
+   "diff": -0.625,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 0.24160419524510102,
+   "cell_boot_ci": [
+    -1.958333333333333,
+    0.5416666666666667
+   ],
+   "item_p": 0.26417675690695996,
+   "dataset_t_ci": [
+    -2.440781448051337,
+    1.1907814480513366
+   ],
+   "dataset_flip_p": 0.5,
+   "n_datasets": 6,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 4,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    -0.25,
+    -1.0
+   ]
+  },
+  "HQ.3 RegMean vs base cache": {
+   "a": 70.0,
+   "b": 73.29166666666667,
+   "diff": 3.2916666666666665,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 1.5007108473870514e-07,
+   "cell_boot_ci": [
+    1.7500000000000002,
+    4.875000000000001
+   ],
+   "item_p": 6.042168660669075e-06,
+   "dataset_t_ci": [
+    0.5883936536191023,
+    5.99493967971423
+   ],
+   "dataset_flip_p": 0.0625,
+   "n_datasets": 6,
+   "datasets_b_ahead": 5,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    2.25,
+    4.333333333333334
+   ]
+  },
+  "base cache vs own": {
+   "a": 73.91666666666666,
+   "b": 70.0,
+   "diff": -3.916666666666667,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 1.4042131760775795e-08,
+   "cell_boot_ci": [
+    -6.5,
+    -1.625
+   ],
+   "item_p": 9.625145065359387e-07,
+   "dataset_t_ci": [
+    -7.8245523162650095,
+    -0.008781017068323127
+   ],
+   "dataset_flip_p": 0.0625,
+   "n_datasets": 6,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 5,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -2.5,
+    -5.333333333333334
+   ]
+  }
+ },
+ "answers 1.5B": {
+  "FA.1 changed: base minus RegMean": {
+   "a": 10.708333333333334,
+   "b": 19.333333333333332,
+   "diff": 8.625,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 1.062728062836297e-33,
+   "cell_boot_ci": [
+    6.333333333333334,
+    10.958333333333332
+   ],
+   "item_p": 4.0995117856832324e-30,
+   "dataset_t_ci": [
+    4.709782200817054,
+    12.540217799182946
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    8.5,
+    8.75
+   ]
+  },
+  "FA.2 changed: average minus RegMean": {
+   "a": 10.708333333333334,
+   "b": 16.25,
+   "diff": 5.541666666666667,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 8.426575095704427e-22,
+   "cell_boot_ci": [
+    3.0416666666666674,
+    8.083333333333332
+   ],
+   "item_p": 3.7048242880454156e-20,
+   "dataset_t_ci": [
+    0.9690386217369955,
+    10.114294711596338
+   ],
+   "dataset_flip_p": 0.0625,
+   "n_datasets": 6,
+   "datasets_b_ahead": 5,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    5.0,
+    6.083333333333334
+   ]
+  },
+  "FA.4 lost: base minus RegMean": {
+   "a": 3.2916666666666665,
+   "b": 7.666666666666666,
+   "diff": 4.375,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 3.798308531670695e-19,
+   "cell_boot_ci": [
+    3.0416666666666665,
+    5.875000000000002
+   ],
+   "item_p": 2.4277498636534007e-15,
+   "dataset_t_ci": [
+    1.9661508429784837,
+    6.783849157021516
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    3.916666666666667,
+    4.833333333333333
+   ]
+  },
+  "FA.3 changed: retrained minus RegMean (seed 1)": {
+   "a": 10.666666666666668,
+   "b": 18.833333333333332,
+   "diff": 8.166666666666666,
+   "n_pairs": 1200,
+   "n_distinct": 1200,
+   "mcnemar_p": 1.897375484827873e-12,
+   "cell_boot_ci": [
+    4.166666666666666,
+    12.41666666666667
+   ],
+   "item_p": 1.8973754848278726e-12,
+   "dataset_t_ci": [
+    2.2611624427252437,
+    14.072170890608088
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    8.166666666666666
+   ]
+  }
+ },
+ "gen 7B": {
+  "HQ.1 RegMean cache vs RegMean model": {
+   "a": 73.875,
+   "b": 76.625,
+   "diff": 2.75,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 1.5540940828265657e-07,
+   "cell_boot_ci": [
+    0.20833333333333334,
+    6.791666666666667
+   ],
+   "item_p": 9.050835436461363e-07,
+   "dataset_t_ci": [
+    -2.879417713646684,
+    8.379417713646685
+   ],
+   "dataset_flip_p": 0.21875,
+   "n_datasets": 6,
+   "datasets_b_ahead": 4,
+   "datasets_b_behind": 2,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    4.416666666666667,
+    1.0833333333333335
+   ]
+  },
+  "HQ.2 RegMean cache vs own": {
+   "a": 76.54166666666666,
+   "b": 76.625,
+   "diff": 0.08333333333333334,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 0.9087769252754921,
+   "cell_boot_ci": [
+    -0.625,
+    0.8333333333333334
+   ],
+   "item_p": 0.9133938314849323,
+   "dataset_t_ci": [
+    -1.1093661613495045,
+    1.276032828016171
+   ],
+   "dataset_flip_p": 0.875,
+   "n_datasets": 6,
+   "datasets_b_ahead": 3,
+   "datasets_b_behind": 2,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    -0.5,
+    0.6666666666666667
+   ]
+  },
+  "HQ.3 RegMean vs base cache": {
+   "a": 74.875,
+   "b": 76.625,
+   "diff": 1.7500000000000002,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 0.0024141576840011523,
+   "cell_boot_ci": [
+    0.20833333333333334,
+    3.6260416666666515
+   ],
+   "item_p": 0.006623293106198392,
+   "dataset_t_ci": [
+    -1.2642743884461027,
+    4.764274388446102
+   ],
+   "dataset_flip_p": 0.25,
+   "n_datasets": 6,
+   "datasets_b_ahead": 4,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    0.8333333333333334,
+    2.666666666666667
+   ]
+  },
+  "base cache vs own": {
+   "a": 76.54166666666666,
+   "b": 74.875,
+   "diff": -1.6666666666666667,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 0.00753108981530283,
+   "cell_boot_ci": [
+    -3.2927083333333327,
+    -0.2489583333333485
+   ],
+   "item_p": 0.020803632890852315,
+   "dataset_t_ci": [
+    -4.519832377688102,
+    1.186499044354769
+   ],
+   "dataset_flip_p": 0.1875,
+   "n_datasets": 6,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 4,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -1.3333333333333335,
+    -2.0
+   ]
+  }
+ },
+ "answers 7B": {
+  "FA.1 changed: base minus RegMean": {
+   "a": 5.375,
+   "b": 15.25,
+   "diff": 9.875,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 4.616944710528499e-53,
+   "cell_boot_ci": [
+    6.874999999999999,
+    13.25
+   ],
+   "item_p": 9.860297649611505e-49,
+   "dataset_t_ci": [
+    4.2903900089686635,
+    15.459609991031336
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    9.583333333333334,
+    10.166666666666666
+   ]
+  },
+  "FA.2 changed: average minus RegMean": {
+   "a": 5.375,
+   "b": 11.791666666666668,
+   "diff": 6.416666666666666,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 1.99759331532401e-31,
+   "cell_boot_ci": [
+    4.375,
+    8.583333333333334
+   ],
+   "item_p": 1.6896203389995893e-29,
+   "dataset_t_ci": [
+    2.445878070762269,
+    10.387455262571065
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    6.833333333333333,
+    6.0
+   ]
+  },
+  "FA.4 lost: base minus RegMean": {
+   "a": 1.5416666666666667,
+   "b": 5.291666666666667,
+   "diff": 3.75,
+   "n_pairs": 2400,
+   "n_distinct": 1200,
+   "mcnemar_p": 8.079958819833451e-21,
+   "cell_boot_ci": [
+    2.125,
+    5.666666666666668
+   ],
+   "item_p": 1.6184564080848624e-18,
+   "dataset_t_ci": [
+    0.8003576857451407,
+    6.699642314254859
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 6,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    3.0833333333333335,
+    4.416666666666667
+   ]
+  }
+ },
+ "long 0": {
+  "RegMean cache vs own (HL.3)": {
+   "a": 59.833333333333336,
+   "b": 58.333333333333336,
+   "diff": -1.5,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.2528697301676033,
+   "cell_boot_ci": [
+    -2.666666666666667,
+    -0.5
+   ],
+   "item_p": 0.281851105261012,
+   "dataset_t_ci": [
+    -4.7862053038642145,
+    1.786205303864214
+   ],
+   "dataset_flip_p": 0.25,
+   "n_datasets": 3,
+   "datasets_b_ahead": 0,
+   "datasets_b_behind": 3,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -0.6666666666666667,
+    -2.3333333333333335
+   ]
+  },
+  "RegMean cache vs K/V correction (HL.1)": {
+   "a": 58.833333333333336,
+   "b": 58.333333333333336,
+   "diff": -0.5,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.7492586247608415,
+   "cell_boot_ci": [
+    -2.5041666666666633,
+    1.333333333333333
+   ],
+   "item_p": 0.7677319683134556,
+   "dataset_t_ci": [
+    -2.651326364874731,
+    1.651326364874731
+   ],
+   "dataset_flip_p": 0.5,
+   "n_datasets": 3,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 2,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    1.0,
+    -2.0
+   ]
+  },
+  "RegMean cache vs base cache (HL.2)": {
+   "a": 59.833333333333336,
+   "b": 58.333333333333336,
+   "diff": -1.5,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.19959086691960692,
+   "cell_boot_ci": [
+    -2.666666666666667,
+    -0.5
+   ],
+   "item_p": 0.2546585388481617,
+   "dataset_t_ci": [
+    -4.7862053038642145,
+    1.786205303864214
+   ],
+   "dataset_flip_p": 0.25,
+   "n_datasets": 3,
+   "datasets_b_ahead": 0,
+   "datasets_b_behind": 3,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -1.3333333333333335,
+    -1.6666666666666667
+   ]
+  },
+  "RegMean cache vs average cache": {
+   "a": 59.833333333333336,
+   "b": 58.333333333333336,
+   "diff": -1.5,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.063568115234375,
+   "cell_boot_ci": [
+    -2.666666666666667,
+    -0.5
+   ],
+   "item_p": 0.12353515625,
+   "dataset_t_ci": [
+    -4.7862053038642145,
+    1.786205303864214
+   ],
+   "dataset_flip_p": 0.25,
+   "n_datasets": 3,
+   "datasets_b_ahead": 0,
+   "datasets_b_behind": 3,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -2.3333333333333335,
+    -0.6666666666666667
+   ]
+  },
+  "RegMean cache vs aLoRA-style": {
+   "a": 60.66666666666667,
+   "b": 58.333333333333336,
+   "diff": -2.3333333333333335,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.14053828626952244,
+   "cell_boot_ci": [
+    -6.0,
+    0.6666666666666665
+   ],
+   "item_p": 0.17559547447846444,
+   "dataset_t_ci": [
+    -13.46585543899512,
+    8.799188772328453
+   ],
+   "dataset_flip_p": 1.0,
+   "n_datasets": 3,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -1.6666666666666667,
+    -3.0
+   ]
+  },
+  "RegMean cache vs joint LoRA": {
+   "a": 59.833333333333336,
+   "b": 58.333333333333336,
+   "diff": -1.5,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.43511449489230064,
+   "cell_boot_ci": [
+    -4.166666666666666,
+    1.5000000000000004
+   ],
+   "item_p": 0.4892226154032031,
+   "dataset_t_ci": [
+    -9.644790165351516,
+    6.644790165351516
+   ],
+   "dataset_flip_p": 0.75,
+   "n_datasets": 3,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 2,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -1.3333333333333335,
+    -1.6666666666666667
+   ]
+  },
+  "base cache vs own": {
+   "a": 59.833333333333336,
+   "b": 59.833333333333336,
+   "diff": 0.0,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 1.0,
+   "cell_boot_ci": [
+    -1.6666666666666667,
+    1.8333333333333333
+   ],
+   "item_p": 1.0,
+   "dataset_t_ci": [
+    -6.210344279375825,
+    6.210344279375825
+   ],
+   "dataset_flip_p": 1.0,
+   "n_datasets": 3,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    0.6666666666666667,
+    -0.6666666666666667
+   ]
+  }
+ },
+ "long 1024": {
+  "RegMean cache vs own (HL.3)": {
+   "a": 52.166666666666664,
+   "b": 52.166666666666664,
+   "diff": 0.0,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 1.0,
+   "cell_boot_ci": [
+    -2.166666666666667,
+    2.5
+   ],
+   "item_p": 1.0,
+   "dataset_t_ci": [
+    -4.9682754235006605,
+    4.9682754235006605
+   ],
+   "dataset_flip_p": 1.0,
+   "n_datasets": 3,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    1.0,
+    -1.0
+   ]
+  },
+  "RegMean cache vs K/V correction (HL.1)": {
+   "a": 50.16666666666667,
+   "b": 52.166666666666664,
+   "diff": 2.0,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.11892045255943628,
+   "cell_boot_ci": [
+    0.33333333333333326,
+    4.166666666666668
+   ],
+   "item_p": 0.1486943014569988,
+   "dataset_t_ci": [
+    -2.4783429475147987,
+    6.478342947514799
+   ],
+   "dataset_flip_p": 0.25,
+   "n_datasets": 3,
+   "datasets_b_ahead": 3,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    2.3333333333333335,
+    1.6666666666666667
+   ]
+  },
+  "RegMean cache vs base cache (HL.2)": {
+   "a": 50.83333333333333,
+   "b": 52.166666666666664,
+   "diff": 1.3333333333333335,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.3019956131896606,
+   "cell_boot_ci": [
+    -0.3333333333333334,
+    3.3333333333333335
+   ],
+   "item_p": 0.33332249481100007,
+   "dataset_t_ci": [
+    -3.8378116792089294,
+    6.5044783458755955
+   ],
+   "dataset_flip_p": 0.5,
+   "n_datasets": 3,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    2.0,
+    0.6666666666666667
+   ]
+  },
+  "RegMean cache vs average cache": {
+   "a": 50.83333333333333,
+   "b": 52.166666666666664,
+   "diff": 1.3333333333333335,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.22948101302608848,
+   "cell_boot_ci": [
+    0.33333333333333337,
+    2.5000000000000004
+   ],
+   "item_p": 0.26991949789226055,
+   "dataset_t_ci": [
+    -1.7924714063545546,
+    4.459138073021221
+   ],
+   "dataset_flip_p": 0.5,
+   "n_datasets": 3,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    2.0,
+    0.6666666666666667
+   ]
+  },
+  "RegMean cache vs aLoRA-style": {
+   "a": 49.5,
+   "b": 52.166666666666664,
+   "diff": 2.666666666666667,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.12137111297242877,
+   "cell_boot_ci": [
+    -1.8333333333333333,
+    7.5
+   ],
+   "item_p": 0.16393396032991125,
+   "dataset_t_ci": [
+    -13.54379915881787,
+    18.877132492151205
+   ],
+   "dataset_flip_p": 0.75,
+   "n_datasets": 3,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    3.0,
+    2.3333333333333335
+   ]
+  },
+  "RegMean cache vs joint LoRA": {
+   "a": 48.16666666666667,
+   "b": 52.166666666666664,
+   "diff": 4.0,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.033788175471825874,
+   "cell_boot_ci": [
+    0.9999999999999999,
+    7.5
+   ],
+   "item_p": 0.03660684960786384,
+   "dataset_t_ci": [
+    0.7137946961357859,
+    7.2862053038642145
+   ],
+   "dataset_flip_p": 0.25,
+   "n_datasets": 3,
+   "datasets_b_ahead": 3,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    3.3333333333333335,
+    4.666666666666667
+   ]
+  },
+  "base cache vs own": {
+   "a": 52.166666666666664,
+   "b": 50.83333333333333,
+   "diff": -1.3333333333333335,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.4095793959270717,
+   "cell_boot_ci": [
+    -3.6666666666666665,
+    1.1666666666666667
+   ],
+   "item_p": 0.46731612398272016,
+   "dataset_t_ci": [
+    -7.584942812709108,
+    4.918276146042442
+   ],
+   "dataset_flip_p": 0.75,
+   "n_datasets": 3,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 2,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -1.0,
+    -1.6666666666666667
+   ]
+  }
+ },
+ "long 2048": {
+  "RegMean cache vs own (HL.3)": {
+   "a": 45.666666666666664,
+   "b": 46.33333333333333,
+   "diff": 0.6666666666666667,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.5966148958541453,
+   "cell_boot_ci": [
+    -0.16666666666666669,
+    1.5000000000000002
+   ],
+   "item_p": 0.6201858073472977,
+   "dataset_t_ci": [
+    -1.2306248501317132,
+    2.5639581834650467
+   ],
+   "dataset_flip_p": 0.5,
+   "n_datasets": 3,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    1.0,
+    0.33333333333333337
+   ]
+  },
+  "RegMean cache vs K/V correction (HL.1)": {
+   "a": 44.333333333333336,
+   "b": 46.33333333333333,
+   "diff": 2.0,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.0806904677519924,
+   "cell_boot_ci": [
+    0.3333333333333332,
+    3.3333333333333335
+   ],
+   "item_p": 0.08843688608612865,
+   "dataset_t_ci": [
+    -2.302652729749462,
+    6.302652729749462
+   ],
+   "dataset_flip_p": 0.5,
+   "n_datasets": 3,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    1.0,
+    3.0
+   ]
+  },
+  "RegMean cache vs base cache (HL.2)": {
+   "a": 44.0,
+   "b": 46.33333333333333,
+   "diff": 2.3333333333333335,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.054076031858869555,
+   "cell_boot_ci": [
+    1.1666666666666665,
+    3.5000000000000004
+   ],
+   "item_p": 0.07581850037695403,
+   "dataset_t_ci": [
+    -1.4612497002634264,
+    6.127916366930093
+   ],
+   "dataset_flip_p": 0.25,
+   "n_datasets": 3,
+   "datasets_b_ahead": 3,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    1.6666666666666667,
+    3.0
+   ]
+  },
+  "RegMean cache vs average cache": {
+   "a": 46.166666666666664,
+   "b": 46.33333333333333,
+   "diff": 0.16666666666666669,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 1.0,
+   "cell_boot_ci": [
+    -1.333333333333333,
+    1.3333333333333335
+   ],
+   "item_p": 1.0,
+   "dataset_t_ci": [
+    -2.9591380730212213,
+    3.2924714063545544
+   ],
+   "dataset_flip_p": 1.0,
+   "n_datasets": 3,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    0.0,
+    0.33333333333333337
+   ]
+  },
+  "RegMean cache vs aLoRA-style": {
+   "a": 44.166666666666664,
+   "b": 46.33333333333333,
+   "diff": 2.166666666666667,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.15971168311801956,
+   "cell_boot_ci": [
+    0.6666666666666665,
+    3.6666666666666674
+   ],
+   "item_p": 0.20889901025543955,
+   "dataset_t_ci": [
+    0.2693751498682868,
+    4.063958183465046
+   ],
+   "dataset_flip_p": 0.25,
+   "n_datasets": 3,
+   "datasets_b_ahead": 3,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    1.6666666666666667,
+    2.666666666666667
+   ]
+  },
+  "RegMean cache vs joint LoRA": {
+   "a": 44.166666666666664,
+   "b": 46.33333333333333,
+   "diff": 2.166666666666667,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.22762615711004705,
+   "cell_boot_ci": [
+    -0.6666666666666667,
+    5.333333333333334
+   ],
+   "item_p": 0.22823115432660934,
+   "dataset_t_ci": [
+    -8.249940170768351,
+    12.583273504101687
+   ],
+   "dataset_flip_p": 1.0,
+   "n_datasets": 3,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    1.0,
+    3.3333333333333335
+   ]
+  },
+  "base cache vs own": {
+   "a": 45.666666666666664,
+   "b": 44.0,
+   "diff": -1.6666666666666667,
+   "n_pairs": 600,
+   "n_distinct": 300,
+   "mcnemar_p": 0.2604354765766535,
+   "cell_boot_ci": [
+    -3.3333333333333335,
+    -0.16666666666666669
+   ],
+   "item_p": 0.32772632558159387,
+   "dataset_t_ci": [
+    -6.686428184707706,
+    3.3530948513743724
+   ],
+   "dataset_flip_p": 0.5,
+   "n_datasets": 3,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 2,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -0.6666666666666667,
+    -2.666666666666667
+   ]
+  }
+ },
+ "document cache": {
+  "HD.1 base cache vs own": {
+   "a": 77.59375,
+   "b": 74.625,
+   "diff": -2.96875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 1.814775406680043e-07,
+   "cell_boot_ci": [
+    -4.625,
+    -1.5000000000000002
+   ],
+   "item_p": 2.872176508138919e-06,
+   "dataset_t_ci": [
+    -5.113146283091773,
+    -0.8243537169082278
+   ],
+   "dataset_flip_p": 0.0078125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 0,
+   "datasets_b_behind": 8,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -2.4375,
+    -3.5000000000000004
+   ]
+  },
+  "HD.3 average vs base cache": {
+   "a": 74.625,
+   "b": 75.34375,
+   "diff": 0.71875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.09602353131253621,
+   "cell_boot_ci": [
+    -0.34374999999999994,
+    1.8750000000000002
+   ],
+   "item_p": 0.12980244334588967,
+   "dataset_t_ci": [
+    -0.9511911407353211,
+    2.388691140735321
+   ],
+   "dataset_flip_p": 0.375,
+   "n_datasets": 8,
+   "datasets_b_ahead": 4,
+   "datasets_b_behind": 4,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    0.8750000000000001,
+    0.5625
+   ]
+  }
+ },
+ "merges 0.5B": {
+  "HB.1a RegMean vs TIES cache": {
+   "a": 73.3125,
+   "b": 74.78125,
+   "diff": 1.46875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.001906286015530941,
+   "cell_boot_ci": [
+    0.84375,
+    2.1875
+   ],
+   "item_p": 0.002177323345692174,
+   "dataset_t_ci": [
+    0.724021556130337,
+    2.213478443869663
+   ],
+   "dataset_flip_p": 0.0078125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 8,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    1.0625,
+    1.875
+   ]
+  },
+  "HB.1b RegMean vs DARE cache": {
+   "a": 70.3125,
+   "b": 74.78125,
+   "diff": 4.46875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 4.286594279957746e-14,
+   "cell_boot_ci": [
+    2.03125,
+    7.312500000000001
+   ],
+   "item_p": 3.9447308036778715e-12,
+   "dataset_t_ci": [
+    0.14851604572565247,
+    8.788983954274347
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 6,
+   "datasets_b_behind": 1,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    5.4375,
+    3.5000000000000004
+   ]
+  },
+  "HB.2a router-free RegMean vs TIES model": {
+   "a": 52.84375,
+   "b": 74.4375,
+   "diff": 21.59375,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 9.590863660160039e-108,
+   "cell_boot_ci": [
+    15.21875,
+    27.78125
+   ],
+   "item_p": 2.229743121503422e-69,
+   "dataset_t_ci": [
+    12.322544590494841,
+    30.864955409505157
+   ],
+   "dataset_flip_p": 0.0078125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 8,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    24.5,
+    18.6875
+   ]
+  },
+  "HB.2b router-free RegMean vs DARE model": {
+   "a": 54.6875,
+   "b": 74.4375,
+   "diff": 19.75,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 1.0674675944660223e-91,
+   "cell_boot_ci": [
+    14.1875,
+    25.37578124999999
+   ],
+   "item_p": 1.7492396139198559e-56,
+   "dataset_t_ci": [
+    9.90105916910991,
+    29.59894083089009
+   ],
+   "dataset_flip_p": 0.0078125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 8,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    19.8125,
+    19.6875
+   ]
+  },
+  "TIES cache vs TIES model": {
+   "a": 52.84375,
+   "b": 73.09375,
+   "diff": 20.25,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 3.4404860515729104e-103,
+   "cell_boot_ci": [
+    13.6875,
+    26.75
+   ],
+   "item_p": 1.3651688878942998e-70,
+   "dataset_t_ci": [
+    10.422625755707706,
+    30.077374244292294
+   ],
+   "dataset_flip_p": 0.0078125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 8,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    23.875,
+    16.625
+   ]
+  },
+  "DARE cache vs DARE model": {
+   "a": 54.6875,
+   "b": 70.5625,
+   "diff": 15.875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 8.028316676051423e-71,
+   "cell_boot_ci": [
+    10.562500000000002,
+    21.781250000000004
+   ],
+   "item_p": 6.85495336314788e-49,
+   "dataset_t_ci": [
+    5.807975002346732,
+    25.94202499765327
+   ],
+   "dataset_flip_p": 0.0078125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 8,
+   "datasets_b_behind": 0,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    15.125,
+    16.625
+   ]
+  },
+  "TIES cache vs own": {
+   "a": 76.125,
+   "b": 73.3125,
+   "diff": -2.8125,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 1.124860878957727e-06,
+   "cell_boot_ci": [
+    -4.531250000000001,
+    -1.125
+   ],
+   "item_p": 7.316466033299668e-06,
+   "dataset_t_ci": [
+    -4.759568701558821,
+    -0.8654312984411794
+   ],
+   "dataset_flip_p": 0.015625,
+   "n_datasets": 8,
+   "datasets_b_ahead": 1,
+   "datasets_b_behind": 7,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -2.0625,
+    -3.5624999999999996
+   ]
+  },
+  "DARE cache vs own": {
+   "a": 76.125,
+   "b": 70.3125,
+   "diff": -5.8125,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 8.627189484164739e-18,
+   "cell_boot_ci": [
+    -9.562500000000002,
+    -2.59375
+   ],
+   "item_p": 1.1241523531364439e-14,
+   "dataset_t_ci": [
+    -11.222177866438813,
+    -0.40282213356118746
+   ],
+   "dataset_flip_p": 0.03125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 6,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -6.4375,
+    -5.1875
+   ]
+  }
+ },
+ "stale merge 0.5B": {
+  "merge without the reading expert vs base cache": {
+   "a": 69.71875,
+   "b": 70.1875,
+   "diff": 0.46875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.33053146673250583,
+   "cell_boot_ci": [
+    -1.25,
+    2.15625
+   ],
+   "item_p": 0.3734567615679646,
+   "dataset_t_ci": [
+    -2.2982444818474335,
+    3.2357444818474335
+   ],
+   "dataset_flip_p": 0.7265625,
+   "n_datasets": 8,
+   "datasets_b_ahead": 4,
+   "datasets_b_behind": 4,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    0.125,
+    0.8125
+   ]
+  },
+  "merge without the reading expert vs full merge": {
+   "a": 74.78125,
+   "b": 70.1875,
+   "diff": -4.59375,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 7.87963200710928e-14,
+   "cell_boot_ci": [
+    -6.468750000000001,
+    -2.78125
+   ],
+   "item_p": 6.738951262854402e-11,
+   "dataset_t_ci": [
+    -7.364125394806168,
+    -1.8233746051938318
+   ],
+   "dataset_flip_p": 0.0078125,
+   "n_datasets": 8,
+   "datasets_b_ahead": 0,
+   "datasets_b_behind": 8,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -5.3125,
+    -3.875
+   ]
+  }
+ },
+ "power long 2048": {
+  "discordant_share": 0.07666666666666666,
+  "power_by_true_difference": {
+   "1.0": 0.10975,
+   "1.25": 0.161,
+   "1.5": 0.21225,
+   "1.75": 0.3015,
+   "2.0": 0.35975,
+   "2.25": 0.456,
+   "2.5": 0.56175,
+   "2.75": 0.64125,
+   "3.0": 0.73375,
+   "3.25": 0.80425,
+   "3.5": 0.85725,
+   "3.75": 0.90375,
+   "4.0": 0.94225,
+   "4.25": 0.967,
+   "4.5": 0.9825,
+   "4.75": 0.98975,
+   "5.0": 0.99625,
+   "5.25": 0.999,
+   "5.5": 0.99875,
+   "5.75": 1.0,
+   "6.0": 1.0
+  },
+  "mde80": 3.25
+ }
+}

@@ -29,3 +29,23 @@ e2961e843edd5f84c6b73d5529bf2f58e7aac778d7da68c31a9e471537ad8854  cloud7b/run_ge
 6bbb211df5fe04943f07d362f8bc54fb61639466973cb5769926f8e887fea954  r0_base_saturation.py
 --- 2026-11-30 04:11:34 H-ROLE (merged adapter capacity by role), registered before any H-ROLE number; hypotheses R1-R4 in the docstring
 6486ae1607cea4b8e4714f599489d5c698bf07eded1d56e084d5f86f77a5242f  hrole_capacity.py
+--- 2026-11-30 20:14:12 UNIVERSAL READER (trained shared reader, unseen-expert transfer), registered before any full-run number; hypotheses U1-U3 + GO rule in the docstring; smoke run (code path only) preceded
+b2ec816ee0acaf59dfe4c5b164cd3b6bd8afc42494a6c3059646f63e47c827ac  universal_reader.py
+--- 2026-12-14 15:22:04 JOINT (multi-task LoRA baseline, real data, 0.5B), registered before any full-run number; hypotheses HJ.1-HJ.3 in the docstring; smoke run (code path only) preceded
+c1dfa35801a120c488f5cdff93a3b860638a5917bd0691567b91852b5e960bdf  cash_joint_real.py
+--- 2026-12-14 19:49:53 LATENCY (wall-clock and KV memory, measurement only; expectations E1-E2 in docstring); smoke run (code path only) preceded
+3a28194a3958eb7a18e61806f65a21dd48b17feb34f32276fc3881dabad86c91  cash_latency.py
+--- 2026-12-15 00:39:47 CASH-LONG (long shared documents; merged cache vs base cache, PReCache-style K/V correction, aLoRA-style retraining, joint LoRA; HL.1-HL.4, HJ, HA, HM). Registered after two smoke runs (code-path only, 16 train items, 1 epoch; no hypothesis numbers informative).
+d5be518087c6bd535e0119f9c2c1723e6d03351a2a6d12a3fd09c73d44986041  cash_long.py
+--- 2026-12-15 00:44:00 CASH-LONG amended before the main run: the latency path's cache crop call fixed (crashed in its smoke; crop takes tokens to remove). No main-run output existed. This hash supersedes d5be5180.
+a232ac8990ced18c3162d1e0bd599bf01e01f2538f5c841d578a1649356e9034  cash_long.py
+--- 2026-12-22 03:38:48 FIDELITY-1.5B (share of the expert's answers changed by a shared cache; FA.1-FA.4 in the docstring; Qwen2.5-1.5B-Instruct generative suite, never run before). Registered before any full-run number, while the code-path smoke was still running; the 0.5B and 7B numbers in the docstring are exploratory
+2e36634c40278c14b5971ea816b98255abea8712e88a1d7989bf7fb0d57d1d78  fidelity_confirm.py
+--- 2026-12-22 13:47:05 JOINT-1.5B (cash_joint_real.py c1dfa358 unchanged, through wrapper; HJ.1-HJ.3 same thresholds, predictions P1-P4 in the wrapper docstring) and MERGE-BASELINES (TIES/DARE in both roles, 0.5B; HB.1a/b, HB.2a/b in the docstring). Hashes recorded BEFORE the code-path smoke runs; any later change is recorded below with its reason.
+8744ca8941545bd90d9e437451b5595c5e0255cc4e320b68b114aa51b94e6f86  cash_joint_real_scale.py
+da10b7b24d2396c481b5e1ab07a44fb5556148af38e04652e255350a52992d38  cash_merge_baselines_real.py
+--- 2026-12-22 13:54:29 both smoke runs (code path only: 1-epoch 16-item experts, 12 test items, 3 datasets) ended rc=0; smoke numbers reproduce the November smokes of cash_regmean_real(_scale).py where they overlap; NO code change, the hashes above (8744ca89, da10b7b2) are the ones of the full runs.
+--- 2026-12-23 05:18:52 KSWEEP-REAL (share of the user turn re-read by the expert, base vs RegMean cache, real classification data, 0.5B, expert seeds 0-2, 300 items per dataset; HK.1-HK.4, primary depth 0.50, in the docstring). Hash recorded BEFORE the code-path smoke run; any later change is recorded below with its reason.
+2bc1ea3b3c6e71855347e9e0399508e3ae2e7559a46a2f533a46c14b11c04d39  cash_ksweep_real.py
+--- 2026-12-23 05:24:26 smoke run (CPU, throwaway experts) ended rc=0; generation checked against cash_latebind.free_gen and the stored flags on 64 already published outcomes (0 mismatches); NO code change, 2bc1ea3b is the hash of the full run. Queued behind another job on the same GPU.
+--- 2026-12-23 05:26:00 independent re-analysis for KSWEEP-REAL written before the result: 93178a308598bed9f3466d573ce1e3422e073567049aa7ff18e4691a50063e86  paper/reanalyze_ksweep.py

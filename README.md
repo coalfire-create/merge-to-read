@@ -1,29 +1,52 @@
-# Merge to Read, Route to Speak — code and analysis
+# Merge to Read, Route to Speak — code, registered experiments and analysis
 
-Merged LoRA adapters as a shared prompt encoder: encode the prompt once with a merged (RegMean-style, cache-matching) adapter, then let only the last *k* prompt tokens and the generation run through the task expert — no training, no router.
+Can several separately trained LoRA experts share **one** prompt cache? This repository compares the ways to do it on the same models, data and items: reuse the
+base model's cache, patch it per expert, retrain the experts, co-train one LoRA, or let a **merge of the experts** write the cache while each expert reads only the end of the prompt.
 
 **Jeonghan Lee** (이정한) · Myongji University · ORCID [0009-0002-3455-4776](https://orcid.org/0009-0002-3455-4776)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24654686.svg)](https://doi.org/10.5281/zenodo.24654686)
 
-- Paper (PDF, v3): [`paper/LeeJeonghan_MergeToRead_v3.pdf`](paper/LeeJeonghan_MergeToRead_v3.pdf) · LaTeX source: [`paper/arxiv/`](paper/arxiv/)
-- Archived on Zenodo: [10.5281/zenodo.24654686](https://doi.org/10.5281/zenodo.24654686) (all versions; v3 = 10.5281/zenodo.24671796, v2 = 10.5281/zenodo.24654815)
-- arXiv (cs.CL): pending
-- Scale-up to Qwen2.5-7B-Instruct (v3): pre-registered (`validation/cloud7b/PREREG_7B.md`, `PREREG_GENQA_7B.md`) and run on one NVIDIA L4; results below.
+- **Paper:** preprint v3, [`paper/LeeJeonghan_MergeToRead_v3.pdf`](paper/LeeJeonghan_MergeToRead_v3.pdf) (LaTeX in [`paper/arxiv/`](paper/arxiv/)). A revised manuscript with the December experiments is in preparation; where it differs from v3, the numbers below are the newer ones.
+- **Reproduce:** [`REPRODUCE.md`](REPRODUCE.md) — tables from stored outcomes in under a minute on a CPU, or full re-runs on a GPU.
+- **Pre-registration:** hypotheses are in each script's docstring; hashes in [`validation/PREREG_HASHES.txt`](validation/PREREG_HASHES.txt).
+- **Archive:** [10.5281/zenodo.24654686](https://doi.org/10.5281/zenodo.24654686) always resolves to the latest version.
 
-### Results at a glance (Qwen2.5 0.5B / 1.5B / 7B, 8 English + Korean classification sets, 3,200 items, pre-registered)
+## Results
 
-| Prompt cache read by the expert | gap to expert's own read: 0.5B | 1.5B | 7B |
-|---|---|---|---|
-| base-model cache | −6.4 | −4.0 | −1.7 |
-| **RegMean merged cache (ours)** | **−1.3** | **0.0** | **−0.7** |
+Qwen2.5-Instruct, English and Korean. Differences in accuracy points.
 
-| Shared cache vs. the merged model used as a model | 0.5B | 1.5B | 7B |
-|---|---|---|---|
-| classification, merged model decoded under the label set | +14.6 | +3.7 | **−2.7** (merged model ahead) |
-| 6 generative tasks, no label set | +15.0 | — | +2.7 (mostly one task) |
+**The expert re-reads only the last 3 prompt tokens.** Loss against the expert reading everything:
 
-Router-free expert selection picks the right expert 99.6% of the time at 18% of the prompt compute of running all experts. The cache stays near-lossless at every size, but **the accuracy advantage over simply merging is a small-model effect**: it shrinks with scale and reverses on 7B classification (not a ceiling effect: the 7B base model is 4.5–44.2 points below the experts on all 8 sets). At 7B what remains is the cost argument against running every expert. A pre-registered test of whether the merge tolerates more experts as a reader than as an answerer (`validation/hrole_capacity.py`) stopped at its early-stop rule (failed).
+| Who writes the shared cache | 8 classification sets: 0.5B / 1.5B / 7B | 6 open-output tasks: 0.5B / 1.5B / 7B |
+|---|---|---|
+| base model | −6.4 / −4.0 / −1.7 | −3.5 / −3.9 / −1.7 |
+| **RegMean merge of the experts** | **−1.3 / 0.0 / −0.7** | **−0.6 / −0.6 / +0.1** |
+
+At 0.5B a TIES merge as the writer loses 2.8 and a DARE merge 5.8. In a test registered at 1.5B, the merged cache changed 10.7% of the expert's own answers, a base cache 19.3%, and retraining the expert with another seed 18.8%.
+
+**Each expert reads its own question after a shared document of about 2,000 tokens** (0.5B, 600 pairs):
+
+| | accuracy |
+|---|---|
+| each expert reads everything (no sharing) | 45.7 |
+| RegMean cache | 46.3 |
+| base-model cache | 44.0 |
+| PReCache-style K/V correction (our re-implementation) | 44.3 |
+| aLoRA-style retrained experts (our re-implementation) | 44.2 |
+| one LoRA co-trained on all tasks | 44.2 |
+
+The registered tests of RegMean against the base cache (p = 0.054) and the K/V correction (p = 0.081) **failed**. Sharing takes 19–32% of the time of separate prefills and one sixth of the KV memory.
+
+**When not to use the merged cache**
+
+- Each expert re-reads its own question: reuse the base cache. It is simpler, and we could not show that it is less accurate.
+- The expert is not in the merge: such a cache is no better than the base cache (70.2 vs 69.7). Adding or changing an expert means merging again.
+- Memory is tight: the merged encoder needs as much adapter memory as all experts together.
+- 7B with a fixed label set: one constrained merged model is 2.7 points *ahead* of router-free selection over the shared cache.
+- The training data can be pooled: one co-trained LoRA is not significantly less accurate (p = 0.29 at 0.5B and at 1.5B).
+
+**Registered, result pending:** `validation/cash_ksweep_real.py` (2bc1ea3b) varies only how much of the user's text the expert re-reads. It was published here before it ran.
 
 ## Install
 
@@ -46,17 +69,16 @@ python verify_prereg.py              # pre-registration hash check, see below
 python paper/scale_trend_analysis.py # re-analysis from shipped result files, no model needed
 ```
 
-## Reproduction order
+## Reproduce
 
-All commands run from `validation/` (scripts resolve data/results relative to their own location).
+See [`REPRODUCE.md`](REPRODUCE.md). Shortest path:
 
-1. Data: `python cash_real_data.py` → `data/cash_real.json` (8 classification sets; needs `datasets`, network). `python genqa_data.py` → `data/genqa.json`.
-2. Real classification suite: `cash_real.py` (trains the 8 experts, caches them in `work/`), then `cash_latebind_real.py`, `cash_regmean_real.py`; 1.5B: `cash_regmean_real_scale.py` (requires `RESEARCH_MODEL_PATH`).
-3. Generative experts: `genqa_latebind.py`. Document cache: `cash_doccache.py`. Silo ensembles: `cash_lbe.py`.
-4. Synthetic benchmark: `cash_latebind.py`, `cash_regmean_cache.py`, `cash_precache.py`, `cash_regmean_union.py`, `cash_latebind_k.py`, `cash_mech.py`, `cash_scaling.py`, `track7_cash.py` (CASH).
-5. Independent re-analyses (CPU; read `paper/inputs/`): `paper/reanalyze_*.py`, `paper/scale_trend_analysis.py`; tables/figures: `paper/make_tables.py`, `make_figures.py`, `make_figures_real.py`.
+```bash
+python paper/robust_stats.py            # every main comparison under three statistical units
+python paper/make_figures_peerj.py      # the six figures
+```
 
-Result files from the original runs are in `validation/results/`, `validation/cloud7b/` and `paper/inputs/` (the generative-suite files `genqa_latebind*.json` are withheld; their independent re-analyses `paper/inputs/genqa_reanalysis*.json` are shipped; see `DATA_MODEL_LICENSES.md`, so `reanalyze_genqa.py` and its tables need a re-run of `genqa_latebind.py`). Experiments are 2 seeds (3 for some), several GPU-hours each on a laptop-class machine.
+Withheld: `genqa_latebind*.json`, the generative suites' raw results, because they contain model outputs that quote dataset text. The per-item flags are in `paper/inputs/genqa_public_outcomes.json`; `validation/results/cash_long.json` ships without outputs. See [`DATA_MODEL_LICENSES.md`](DATA_MODEL_LICENSES.md).
 
 ## Pre-registration hashes
 
@@ -66,18 +88,16 @@ Result files from the original runs are in `validation/results/`, `validation/cl
 python verify_prereg.py     # OK / MISMATCH / SKIPPED per file; a file passes if it matches any recorded (superseded or final) digest
 shasum -a 256 validation/cash_regmean_real.py     # manual
 ```
-All shipped scripts listed there are byte-identical to the hashed versions. The 7B runs used thin wrappers declared before the run (`genqa_latebind_scale.py`; memory-only edits of `cash_regmean_cache.py`, checked equal to the pre-edit version `cash_regmean_cache_pre7b.py` by `check_merge_equiv.py`, max |diff| 0.0). `data/genqa.json` is listed but not shipped (SKIPPED); rebuild it and compare. The hashes are self-recorded timestamps-by-convention, not an external registry — they show the scripts were not edited after recording, not *when* they were recorded. The synthetic experiments have no recorded hashes. Files changed for this release: `validation/common.py` (default model path) and `validation/api_check.py` (path → env var); neither is hashed.
+All shipped scripts listed there are byte-identical to the hashed versions. The 7B runs used thin wrappers declared before the run (`genqa_latebind_scale.py`; memory-only edits of `cash_regmean_cache.py`, checked equal to the pre-edit version `cash_regmean_cache_pre7b.py` by `check_merge_equiv.py`, max |diff| 0.0). `data/genqa.json` is listed but not shipped (SKIPPED); rebuild it and compare. The hashes are self-recorded timestamps-by-convention, not an external registry — they show the scripts were not edited after recording, not *when* they were recorded (one exception: `cash_ksweep_real.py` was pushed here before it ran). The synthetic experiments have no recorded hashes. Files changed for this release: `validation/common.py` (default model path) and `validation/api_check.py` (path → env var); neither is hashed.
 
-## Honest limitations (from paper §8)
+## Limitations
 
-- Three sizes of one model family (Qwen2.5 0.5B/1.5B/7B), one run per size; generative suite at 0.5B and 7B, document-cache and silo experiments at 0.5B only; fp32 (0.5B) vs bf16 (1.5B, 7B) and MPS vs CUDA differ across sizes (all hypotheses are within-model). At 7B bf16 the hook implementation differs from PEFT by up to 0.52 logits (top-1 identical on all checked prompts; `validation/cloud7b/checks_7b/`).
-- Short outputs only (labels, spans, short entity lists, ≤ 48 new tokens).
-- The shared cache is **not lossless** at 0.5B (−1.3 points on real classification; −2.5 pooled over synthetic seeds).
-- Router-free selection is defined for classification only; label sets are disjoint across experts; cost is counted in token forwards, not wall-clock/energy.
-- No multi-task-LoRA baseline and no stronger merges (TIES, DARE, Expert Merging); the PReCache-style baseline is our re-implementation.
-- Against a perfect router, the shared cache costs 1.41× (the 18% saving is vs. running all experts).
-- Few seeds; cluster CIs are wide. Scale trend: the advantage over a constrained merged model is +14.6 / +3.7 / −2.7 points at 0.5B / 1.5B / 7B; at 7B the merged model alone is within 3 points of the experts on generative tasks too (registered honesty check triggered).
-- Several pre-registered hypotheses failed; see Appendix A. "CASH" self-training adds no accuracy over constrained decoding (Appendix B).
+- One model family (0.5B, 1.5B, 7B), one run per size, 200 training items per expert; long documents, TIES/DARE and the silo ensembles at 0.5B only.
+- Both training seeds answer the **same** test items: 3,200 pairs are 1,600 distinct items. `paper/robust_stats.py` repeats the main comparisons with the item and with the dataset as the unit; several leads are not established at the dataset level.
+- Short outputs only (labels, spans, entity lists, ≤ 48 new tokens). Label sets are disjoint across experts.
+- Time and memory were measured on one consumer GPU without a serving engine. Against a perfect router, the shared cache costs 1.41× the token forwards.
+- PReCache-style and aLoRA-style are our re-implementations, not the authors' code. No arm was tuned, except the scale of TIES and DARE.
+- Several registered hypotheses failed; they are reported in the paper's pre-registration table.
 
 ## Citation
 

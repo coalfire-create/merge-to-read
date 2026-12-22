@@ -1,0 +1,85 @@
+{
+ "0.5B N=6": {
+  "one_expert_MB": 8.650752,
+  "encoder_factored_MB": 51.904512,
+  "in_expert_adapters": 6.0,
+  "encoder_folded_MB": 176.160768,
+  "kv_bytes_per_token": 24576,
+  "encoder_in_kv_tokens": 2112.0,
+  "patch_bytes_per_token_all_experts": 18432,
+  "breakeven_tokens_vs_patch": 2816.0
+ },
+ "0.5B N=8": {
+  "one_expert_MB": 8.650752,
+  "encoder_factored_MB": 66.060288,
+  "in_expert_adapters": 7.636363636363637,
+  "encoder_folded_MB": 176.160768,
+  "kv_bytes_per_token": 24576,
+  "encoder_in_kv_tokens": 2688.0,
+  "patch_bytes_per_token_all_experts": 24576,
+  "breakeven_tokens_vs_patch": 2688.0
+ },
+ "1.5B N=6": {
+  "one_expert_MB": 8.716288,
+  "encoder_factored_MB": 52.297728,
+  "in_expert_adapters": 6.0,
+  "encoder_folded_MB": 308.281344,
+  "kv_bytes_per_token": 28672,
+  "encoder_in_kv_tokens": 1824.0,
+  "patch_bytes_per_token_all_experts": 10752,
+  "breakeven_tokens_vs_patch": 4864.0
+ },
+ "1.5B N=8": {
+  "one_expert_MB": 8.716288,
+  "encoder_factored_MB": 69.730304,
+  "in_expert_adapters": 8.0,
+  "encoder_folded_MB": 308.281344,
+  "kv_bytes_per_token": 28672,
+  "encoder_in_kv_tokens": 2432.0,
+  "patch_bytes_per_token_all_experts": 14336,
+  "breakeven_tokens_vs_patch": 4864.0
+ },
+ "7B N=6": {
+  "one_expert_MB": 20.185088,
+  "encoder_factored_MB": 121.110528,
+  "in_expert_adapters": 6.0,
+  "encoder_folded_MB": 1644.167168,
+  "kv_bytes_per_token": 57344,
+  "encoder_in_kv_tokens": 2112.0,
+  "patch_bytes_per_token_all_experts": 10752,
+  "breakeven_tokens_vs_patch": 11264.0
+ },
+ "7B N=8": {
+  "one_expert_MB": 20.185088,
+  "encoder_factored_MB": 161.480704,
+  "in_expert_adapters": 8.0,
+  "encoder_folded_MB": 1644.167168,
+  "kv_bytes_per_token": 57344,
+  "encoder_in_kv_tokens": 2816.0,
+  "patch_bytes_per_token_all_experts": 14336,
+  "breakeven_tokens_vs_patch": 11264.0
+ },
+ "extra_macs_per_prefix_token_0.5B_N6": 0.03625648631530082,
+ "long_kv_MB": {
+  "512": {
+   "separate": 86.851584,
+   "shared": 13.70624,
+   "kvbase": 23.98592
+  },
+  "1024": {
+   "separate": 162.637824,
+   "shared": 26.33728,
+   "kvbase": 46.09024
+  },
+  "2048": {
+   "separate": 310.800384,
+   "shared": 51.03104,
+   "kvbase": 89.30431999999999
+  },
+  "4096": {
+   "separate": 614.2955519999999,
+   "shared": 101.613568,
+   "kvbase": 177.823744
+  }
+ }
+}

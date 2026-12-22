@@ -32,12 +32,12 @@ def fig_scaling():
         ax.plot(Ns, get("merged_constrained"), "s-", color=C["mc"], label="merged + label constraint")
         ax.plot(Ns, get("cash"), "^-", color=C["cash"], label="CASH (0 labels, no constraint)")
         ax.plot(Ns, get("base_constrained"), ":", color=C["base"], label="base + label constraint")
-        ax.set_title(meth.replace("_", " "))
+        ax.set_title({"linear": "linear merge", "symmetric_svd": "SVD merge"}[meth], fontsize=8)
         ax.set_xlabel("number of merged experts N")
         ax.set_xticks(Ns)
     axes[0].set_ylabel("accuracy (%)")
     axes[1].legend(fontsize=7, frameon=False, loc="lower left")
-    fig.suptitle("Merging collapses the output interface; constraint or CASH restores it (confirm seeds 2-3)", fontsize=9)
+    fig.suptitle("Merging collapses the output interface; constraint or CASH restores it (confirm seeds 2–3)", fontsize=9, y=1.04)
     save(fig, "fig1_scaling")
 
 
@@ -177,11 +177,13 @@ def fig_ksweep():
     for ax, seeds, title in ((axes[0], ["2", "3"], "confirm seeds 2–3"), (axes[1], ["0", "1", "2", "3"], "all seeds 0–3")):
         m = lambda k: 100 * np.mean(np.concatenate([np.array(x, float) for s in seeds for x in ps[s]["flags"][k]]))
         ax.axhline(m("own"), color=C["oracle"], ls="--", lw=1, label="own expert reads everything")
-        for enc, col in (("rm", "#1a5276"), ("ssvd", "#58d68d"), ("avg", C["avg"]), ("base", C["base"])):
-            ax.plot([100 * f for f in fx], [m(f"{enc}:k{k}") for k in ks], "o-", color=col, label=f"{enc} cache", ms=3)
+        for enc, col, mk, lab in (("rm", "#1a5276", "o", "RegMean cache"), ("ssvd", "#58d68d", "^", "SVD-merge cache"),
+                                  ("avg", C["avg"], "s", "average-merge cache"), ("base", C["base"], "D", "base-model cache")):
+            ax.plot([100 * f for f in fx], [m(f"{enc}:k{k}") for k in ks], "-", marker=mk, color=col, label=lab, ms=3)
         ax.set_title(title, fontsize=8)
         ax.set_xlabel("% of prompt tokens re-read by the expert")
     axes[0].set_ylabel("accuracy (%)")
-    axes[1].legend(fontsize=7, frameon=False, loc="lower right")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=7, frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.06))
     fig.suptitle("How much of the prompt must the expert re-read? (exploratory k sweep)", fontsize=9, y=1.04)
     save(fig, "fig7_ksweep")

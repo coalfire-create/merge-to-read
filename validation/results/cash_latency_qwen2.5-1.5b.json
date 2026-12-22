@@ -1,0 +1,64 @@
+{
+  "model": "qwen2.5-1.5b",
+  "dtype": "torch.bfloat16",
+  "device": "mps",
+  "k": 3,
+  "n_experts": 8,
+  "rank": 16,
+  "bs1": {
+    "n": 256,
+    "mean_T": 52.35546875,
+    "all_experts": {
+      "median_ms": 340.12812500441214,
+      "q25_ms": 325.192531257926,
+      "q75_ms": 442.7603952572099,
+      "mean_ms": 376.0177815790371,
+      "kv_bytes_mean": 12009088.0
+    },
+    "shared_cache": {
+      "median_ms": 262.0473750066594,
+      "q25_ms": 258.60614574776264,
+      "q75_ms": 273.00263525467017,
+      "mean_ms": 267.8938393438557,
+      "kv_bytes_mean": 1415120.0
+    },
+    "one_routed": {
+      "median_ms": 43.5841874932521,
+      "q25_ms": 40.664791253220756,
+      "q75_ms": 55.588229501154274,
+      "mean_ms": 46.300194485013435,
+      "kv_bytes_mean": 1501136.0
+    },
+    "ratio_shared_over_all": 0.7704372433278199,
+    "ratio_shared_over_one_routed": 6.012441439850881,
+    "per_prompt_ratio_shared_over_all_median": 0.7709202249151235
+  },
+  "bs16": {
+    "n": 16,
+    "mean_T": 79.125,
+    "all_experts": {
+      "median_ms": 3035.9394375045667,
+      "q25_ms": 2093.8436040050874,
+      "q75_ms": 4096.310854503827,
+      "mean_ms": 3086.172531313423,
+      "kv_bytes_mean": 290390016.0
+    },
+    "shared_cache": {
+      "median_ms": 751.6497085016454,
+      "q25_ms": 663.4966352503398,
+      "q75_ms": 885.436041498906,
+      "mean_ms": 769.3249009998908,
+      "kv_bytes_mean": 34922496.0
+    },
+    "one_routed": {
+      "median_ms": 420.31222950754454,
+      "q25_ms": 258.51885449446854,
+      "q75_ms": 503.9499377453467,
+      "mean_ms": 384.0674271878015,
+      "kv_bytes_mean": 36298752.0
+    },
+    "ratio_shared_over_all": 0.24758389420293392,
+    "ratio_shared_over_one_routed": 1.7883127250004354,
+    "per_prompt_ratio_shared_over_all_median": 0.24900413532197013
+  }
+}
