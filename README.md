@@ -23,7 +23,7 @@ Qwen2.5-Instruct, English and Korean. Differences in accuracy points.
 | base model | −6.4 / −4.0 / −1.7 | −3.5 / −3.9 / −1.7 |
 | **RegMean merge of the experts** | **−1.3 / 0.0 / −0.7** | **−0.6 / −0.6 / +0.1** |
 
-At 0.5B a TIES merge as the writer loses 2.8 and a DARE merge 5.8. In a test registered at 1.5B, the merged cache changed 10.7% of the expert's own answers, a base cache 19.3%, and retraining the expert with another seed 18.8%.
+At 0.5B a TIES merge as the writer loses 2.8 and a DARE merge 5.8. The DARE cache is no better than the base cache, so the gain is about RegMean, not about merging as such. In a test registered at 1.5B, the merged cache changed 10.7% of the expert's own answers, a base cache 19.3%, and retraining the expert with another seed 18.8%.
 
 **Each expert reads its own question after a shared document of about 2,000 tokens** (0.5B, 600 pairs):
 
@@ -40,13 +40,21 @@ The registered tests of RegMean against the base cache (p = 0.054) and the K/V c
 
 **When not to use the merged cache**
 
-- Each expert re-reads its own question: reuse the base cache. It is simpler, and we could not show that it is less accurate.
+- Each expert re-reads its whole question after a shared context: reuse the base cache. It is simpler, and we could not show that it is less accurate.
 - The expert is not in the merge: such a cache is no better than the base cache (70.2 vs 69.7). Adding or changing an expert means merging again.
 - Memory is tight: the merged encoder needs as much adapter memory as all experts together.
 - 7B with a fixed label set: one constrained merged model is 2.7 points *ahead* of router-free selection over the shared cache.
 - The training data can be pooled: one co-trained LoRA is not significantly less accurate (p = 0.29 at 0.5B and at 1.5B).
 
-**Registered, result pending:** `validation/cash_ksweep_real.py` (2bc1ea3b) varies only how much of the user's text the expert re-reads. It was published here before it ran.
+**How much of the prompt the expert re-reads** (0.5B, 8 classification sets, 7,200 pairs; script public before it ran). Loss against the expert reading everything:
+
+| share of the user's text re-read | 0% | 25% | 50% | 75% | 100% |
+|---|---|---|---|---|---|
+| base-model cache | −6.2 | −3.5 | −2.2 | −1.4 | −0.6 |
+| RegMean cache | −1.5 | −1.0 | −0.8 | −0.6 | −0.4 |
+| prompt tokens processed, against 8 separate prefills | 18% | 40% | 58% | 77% | 95% |
+
+Re-reading repairs a base cache and shrinks the merged cache's lead. One registered hypothesis failed: at 50% the base cache is not reliably within 3 points (lower end −3.1).
 
 ## Install
 
@@ -75,7 +83,7 @@ See [`REPRODUCE.md`](REPRODUCE.md). Shortest path:
 
 ```bash
 python paper/robust_stats.py            # every main comparison under three statistical units
-python paper/make_figures_peerj.py      # the six figures
+python paper/make_figures_peerj.py      # the seven figures
 ```
 
 Withheld: `genqa_latebind*.json`, the generative suites' raw results, because they contain model outputs that quote dataset text. The per-item flags are in `paper/inputs/genqa_public_outcomes.json`; `validation/results/cash_long.json` ships without outputs. See [`DATA_MODEL_LICENSES.md`](DATA_MODEL_LICENSES.md).

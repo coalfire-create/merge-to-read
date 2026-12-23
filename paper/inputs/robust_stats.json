@@ -1979,6 +1979,136 @@
     16.625
    ]
   },
+  "TIES vs base cache": {
+   "a": 69.71875,
+   "b": 73.3125,
+   "diff": 3.5937499999999996,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 5.858694761596223e-10,
+   "cell_boot_ci": [
+    0.8750000000000001,
+    6.437499999999999
+   ],
+   "item_p": 2.116304065085879e-08,
+   "dataset_t_ci": [
+    -0.9179663891862253,
+    8.105466389186226
+   ],
+   "dataset_flip_p": 0.109375,
+   "n_datasets": 8,
+   "datasets_b_ahead": 5,
+   "datasets_b_behind": 2,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    4.375,
+    2.8125
+   ]
+  },
+  "DARE vs base cache": {
+   "a": 69.71875,
+   "b": 70.3125,
+   "diff": 0.59375,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.3881422932702325,
+   "cell_boot_ci": [
+    -3.15625,
+    4.09375
+   ],
+   "item_p": 0.4585732402467946,
+   "dataset_t_ci": [
+    -5.898341674010297,
+    7.085841674010297
+   ],
+   "dataset_flip_p": 0.8671875,
+   "n_datasets": 8,
+   "datasets_b_ahead": 5,
+   "datasets_b_behind": 3,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    0.0,
+    1.1875
+   ]
+  },
+  "TIES vs average cache": {
+   "a": 72.09375,
+   "b": 73.3125,
+   "diff": 1.21875,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.0015119110192637676,
+   "cell_boot_ci": [
+    -0.25,
+    2.75
+   ],
+   "item_p": 0.001869938828096346,
+   "dataset_t_ci": [
+    -0.8425529685702471,
+    3.280052968570247
+   ],
+   "dataset_flip_p": 0.21875,
+   "n_datasets": 8,
+   "datasets_b_ahead": 4,
+   "datasets_b_behind": 3,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    1.9375,
+    0.5
+   ]
+  },
+  "DARE vs average cache": {
+   "a": 72.09375,
+   "b": 70.3125,
+   "diff": -1.7812499999999998,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.0005842480901192575,
+   "cell_boot_ci": [
+    -4.25,
+    0.34375
+   ],
+   "item_p": 0.0017465268189891209,
+   "dataset_t_ci": [
+    -5.745960149489914,
+    2.1834601494899135
+   ],
+   "dataset_flip_p": 0.46875,
+   "n_datasets": 8,
+   "datasets_b_ahead": 4,
+   "datasets_b_behind": 3,
+   "noninferior_3pt": false,
+   "per_seed_diff": [
+    -2.4375,
+    -1.125
+   ]
+  },
+  "RegMean cache vs own": {
+   "a": 76.125,
+   "b": 74.78125,
+   "diff": -1.34375,
+   "n_pairs": 3200,
+   "n_distinct": 1600,
+   "mcnemar_p": 0.0020485721433264174,
+   "cell_boot_ci": [
+    -2.65625,
+    -0.06250000000000001
+   ],
+   "item_p": 0.005307837103558426,
+   "dataset_t_ci": [
+    -2.9155134041975153,
+    0.22801340419751548
+   ],
+   "dataset_flip_p": 0.0859375,
+   "n_datasets": 8,
+   "datasets_b_ahead": 2,
+   "datasets_b_behind": 6,
+   "noninferior_3pt": true,
+   "per_seed_diff": [
+    -1.0,
+    -1.6875
+   ]
+  },
   "TIES cache vs own": {
    "a": 76.125,
    "b": 73.3125,

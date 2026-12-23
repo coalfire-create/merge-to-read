@@ -1,7 +1,7 @@
-"""The six figures of peerj/main.tex, from inputs/*.json only (2026-12-23).  Writes peerj/fig/fig1..fig6 as PDF.
+"""The seven figures of peerj/main.tex, from inputs/*.json only (2026-12-23).  Writes peerj/fig/fig1..fig7 as PDF.
 Colour follows the entity in every figure: expert = ink, RegMean cache = blue, base cache = orange, average cache = aqua,
 RegMean model used alone = violet; marker shape repeats the coding for greyscale print.
-Run: uv run --with matplotlib --with numpy python make_figures_peerj.py   (after robust_stats.py)"""
+Run: uv run --with matplotlib --with numpy python make_figures_peerj.py   (after robust_stats.py and reanalyze_ksweep.py)"""
 import json
 from pathlib import Path
 
@@ -169,6 +169,29 @@ def real():
     save(fig, "fig4_real_data")
 
 
+def merges():
+    J = json.load(open(H.parent / "validation" / "results" / "cash_merge_baselines_real.json"))
+    acc = lambda d, k: 100 * np.concatenate(cells(d, k)).mean()  # noqa: E731
+    base, own = acc(load("cash_latebind_real.json"), "rf:base:mass"), acc(J, "own")
+    fig, ax = plt.subplots(figsize=(5.8, 1.95))
+    for x, lab, col, ha in ((base, "base cache", BASE, "right"), (own, "own expert", INK, "left")):
+        ax.axvline(x, color=col, lw=1.1, ls="--")
+        ax.text(x + (-0.4 if ha == "right" else 0.4), -0.62, lab, fontsize=7.6, color=SEC, ha=ha, va="center")
+    for i, (m, lab) in enumerate((("rm", "RegMean"), ("ties", "TIES"), ("dare", "DARE"))):
+        a, b = acc(J, f"{m}:union_cons"), acc(J, f"router_free({m})")
+        ax.plot([a, b], [i, i], color=AXIS, lw=1.6, zorder=1)
+        ax.plot(a, i, "v", color=MOD, ms=7, mec="white", label="answers alone, label constraint" if i == 0 else None)
+        ax.plot(b, i, "o", color=RM, ms=7, mec="white", label="writes the cache, experts answer" if i == 0 else None)
+    ax.set_yticks(range(3), ["RegMean", "TIES", "DARE"])
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(2.5, -0.9)
+    ax.set_xlim(50, 82)
+    ax.grid(axis="x", color=GRID, lw=0.6)
+    ax.set_xlabel("accuracy (%)")
+    ax.legend(frameon=False, fontsize=7.8, ncol=2, loc="upper center", bbox_to_anchor=(0.45, -0.3))
+    save(fig, "fig6_merges")
+
+
 def generative():
     P = load("genqa_public_outcomes.json")
     names = {"squad": "SQuAD", "korquad": "KorQuAD", "klue_mrc": "KLUE-MRC", "conll_org": "CoNLL organisations", "wikiann_per": "WikiANN persons", "klue_loc": "KLUE locations"}
@@ -196,27 +219,46 @@ def generative():
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, fontsize=7.8, frameon=False, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.03))
     fig.subplots_adjust(wspace=0.1)
-    save(fig, "fig5_generative")
+    save(fig, "fig7_generative")
 
 
-def ksweep():
+def depth():
+    R = load("ksweep_reanalysis.json")
+    D = ["0.0", "0.25", "0.5", "0.75", "1.0"]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.4, 2.75))
+    for g, col, mk, lab, dx in (("rm_vs_own", RM, "o", "RegMean cache", -0.8), ("base_vs_own", BASE, "D", "base-model cache", 0.8)):
+        x = [100 * float(d) + dx for d in D]
+        y = [R[g][d]["diff"] for d in D]
+        ax.plot(x, y, "-", color=col, lw=1.7)
+        for a, d in zip(x, D):
+            ax.plot([a, a], R[g][d]["item_ci"], color=col, lw=1.3)
+        ax.plot(x, y, mk, color=col, ms=5.8, mec="white", mew=0.7)
+    ax.axhline(0, color=INK, ls="--", lw=1.1)
+    ax.axhline(-3, color=SEC, lw=0.9, ls=(0, (2, 3)))
+    ax.text(101, 0.18, "own expert reads everything", fontsize=7.4, ha="right", va="bottom")
+    ax.text(101, -3.15, "registered 3-point margin", fontsize=7.4, color=SEC, ha="right", va="top")
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_ylim(-8, 1.2)
+    ax.set_xlabel("user's text re-read by the expert (%)")
+    ax.set_ylabel("accuracy minus own expert")
+    ax.set_title("(a) Real data", loc="left", fontsize=9, fontweight="bold")
     d = load("cash_latebind_k.json")
     ps, ks = d["per_seed"], d["ks"]
     fx = [100 * d["fraction_of_prompt_tokens_reread_by_expert"][f"k{k}"] for k in ks]
-    fig, ax = plt.subplots(figsize=(5.2, 2.7))
     m = lambda k: 100 * np.mean(np.concatenate([np.array(x, float) for s in ("2", "3") for x in ps[s]["flags"][k]]))  # noqa: E731
-    ax.axhline(m("own"), color=INK, ls="--", lw=1.1)
-    ax.text(fx[1] + 6, m("own") - 0.6, "own expert reads everything", ha="left", va="top", fontsize=7.8)
+    bx.axhline(0, color=INK, ls="--", lw=1.1)
     for enc, col, mk, lab in (("rm", RM, "o", "RegMean cache"), ("avg", AVG, "^", "average cache"), ("base", BASE, "D", "base-model cache")):
-        ax.plot(fx, [m(f"{enc}:k{k}") for k in ks], "-", marker=mk, color=col, label=lab, ms=5.5, lw=1.7, mec="white", mew=0.6)
-    ax.set_xlabel("prompt tokens re-read by the expert (%)")
-    ax.set_ylabel("accuracy (%)")
-    ax.set_ylim(55, 90)
-    ax.grid(axis="y", color=GRID, lw=0.6)
-    ax.legend(frameon=False, fontsize=7.8, loc="lower right")
-    save(fig, "fig6_ksweep")
+        bx.plot(fx, [m(f"{enc}:k{k}") - m("own") for k in ks], "-", marker=mk, color=col, label=lab, ms=5.8, lw=1.7, mec="white", mew=0.7)
+    bx.set_xlabel("prompt tokens re-read by the expert (%)")
+    bx.set_title("(b) Synthetic benchmark", loc="left", fontsize=9, fontweight="bold")
+    for a in (ax, bx):
+        a.grid(axis="y", color=GRID, lw=0.6)
+    h, l = bx.get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.01))
+    fig.subplots_adjust(wspace=0.2)
+    save(fig, "fig5_depth")
 
 
 if __name__ == "__main__":
-    for f in (method, summary, scaling, real, generative, ksweep):
+    for f in (method, summary, scaling, real, depth, merges, generative):
         f()

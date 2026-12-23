@@ -128,7 +128,9 @@ out["merges 0.5B"] = {"HB.1a RegMean vs TIES cache": compare(mb("ties->own"), mb
                       "HB.2b router-free RegMean vs DARE model": compare(mb("dare:union_cons"), mb("router_free(rm)")),
                       "TIES cache vs TIES model": compare(mb("ties:union_cons"), mb("router_free(ties)")),
                       "DARE cache vs DARE model": compare(mb("dare:union_cons"), mb("router_free(dare)")),
-                      "TIES cache vs own": compare(mb("own"), mb("ties->own")), "DARE cache vs own": compare(mb("own"), mb("dare->own"))}
+                      "TIES vs base cache": compare(flags(reg["0.5B"], "base->own"), mb("ties->own")), "DARE vs base cache": compare(flags(reg["0.5B"], "base->own"), mb("dare->own")),
+                      "TIES vs average cache": compare(flags(reg["0.5B"], "avg->own"), mb("ties->own")), "DARE vs average cache": compare(flags(reg["0.5B"], "avg->own"), mb("dare->own")),
+                      "RegMean cache vs own": compare(mb("own"), mb("rm->own")), "TIES cache vs own": compare(mb("own"), mb("ties->own")), "DARE cache vs own": compare(mb("own"), mb("dare->own"))}
 U = json.load(open(RES / "universal_reader.json"))["per_seed"]
 u = lambda arm: [[U[s]["flags"][arm][d] for d in U["0"]["flags"]["own"]] for s in ("0", "1")]  # noqa: E731
 out["stale merge 0.5B"] = {"merge without the reading expert vs base cache": compare(u("base"), u("rm6_ho")),

@@ -10,11 +10,12 @@ torch 2.15.0, transformers 5.22.2, peft 0.21.2 (`requirements.txt`).
 
 ```bash
 pip install numpy scipy matplotlib
-python paper/reanalyze_joint_long.py            # Tables 3 (0.5B), 11, 12
-python paper/reanalyze_joint15_merge.py both    # Table 3 (1.5B), TIES and DARE (4.5)
-python paper/encoder_cost.py                    # weight cost of the merged encoder, KV memory in Table 12
-python paper/robust_stats.py                    # Table 13, Fig. 2, power, the merge without the reading expert (4.3)
-python paper/make_figures_peerj.py              # Figs. 1-6
+python paper/reanalyze_joint_long.py            # Tables 4 (0.5B), 13, 14
+python paper/reanalyze_joint15_merge.py both    # Table 4 (1.5B), Table 5 (TIES, DARE)
+python paper/reanalyze_ksweep.py                # Table 3
+python paper/encoder_cost.py                    # weight cost of the merged encoder, KV memory in Table 14
+python paper/robust_stats.py                    # Table 15, Fig. 2, power, the merge without the reading expert (4.3)
+python paper/make_figures_peerj.py              # Figs. 1-7
 ```
 
 `reanalyze_regmean_real.py`, `reanalyze_latebind_real.py`, `reanalyze_doccache.py`, `reanalyze_lbe.py`, `reanalyze_latebind.py` and
@@ -40,18 +41,18 @@ From `validation/`; every script resolves its paths itself. `SMOKE=1` runs a few
 |---|---|---|
 | data | `python cash_real_data.py; python genqa_data.py` | CPU, network |
 | Table 2 | `python cash_latebind_real.py; python cash_regmean_real.py` | 16 GB Apple silicon |
-| Table 4, 1.5B | `RESEARCH_MODEL_PATH=<1.5B> RESEARCH_DTYPE=bfloat16 python cash_regmean_real_scale.py` | same, about 6 h |
-| Table 4, 7B | `bash cloud7b/run_7b.sh` | one NVIDIA L4, 24 GB |
-| Table 3 | `python cash_joint_real.py`; 1.5B: `cash_joint_real_scale.py` with the variables above | same as Table 2; 1.5B about 9 h |
+| Table 6, 1.5B | `RESEARCH_MODEL_PATH=<1.5B> RESEARCH_DTYPE=bfloat16 python cash_regmean_real_scale.py` | same, about 6 h |
+| Table 6, 7B | `bash cloud7b/run_7b.sh` | one NVIDIA L4, 24 GB |
+| Table 4 | `python cash_joint_real.py`; 1.5B: `cash_joint_real_scale.py` with the variables above | same as Table 2; 1.5B about 9 h |
 | 4.3 | `python universal_reader.py` | same as Table 2 |
-| Tables 5, 6 | `python genqa_latebind.py`; 1.5B/7B: `genqa_latebind_scale.py`; then `FLOOR=1 python fidelity_confirm.py; python fidelity_confirm.py` | 1.5B suite and floor about 4 h |
-| Tables 11, 12 | `python cash_long.py`; timing: `CASH_LONG_LAT=1 python cash_long.py` | nothing else on the GPU for timing |
-| Table 10 | `python cash_latency.py` | nothing else on the GPU |
-| 4.5 | `python cash_merge_baselines_real.py` | same as Table 2, about 6 h |
-| registered, result not available yet | `python cash_ksweep_real.py`; analysis: `python paper/reanalyze_ksweep.py` | same as Table 2 |
+| Tables 7, 8 | `python genqa_latebind.py`; 1.5B/7B: `genqa_latebind_scale.py`; then `FLOOR=1 python fidelity_confirm.py; python fidelity_confirm.py` | 1.5B suite and floor about 4 h |
+| Tables 13, 14 | `python cash_long.py`; timing: `CASH_LONG_LAT=1 python cash_long.py` | nothing else on the GPU for timing |
+| Table 12 | `python cash_latency.py` | nothing else on the GPU |
+| Table 3 | `python cash_ksweep_real.py` | same as Table 2, about 2 h with the GPU shared |
+| Table 5 | `python cash_merge_baselines_real.py` | same as Table 2, about 6 h |
 
 Run one GPU job at a time on a 16 GB machine. Greedy decoding is deterministic on one machine: the joint-LoRA runs reproduced the
-RegMean runs item by item (0 of 9,600 flags differ at each size), and re-ordering the batches changed 0 of 2,400 answers at 1.5B. Another device or
+RegMean runs item by item (0 of 9,600 flags differ at each size), the re-reading experiment did the same on its shared items, and re-ordering the batches changed 0 of 2,400 answers at 1.5B. Another device or
 precision can change individual items.
 
 ## Reading the files

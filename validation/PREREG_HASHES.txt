@@ -49,3 +49,4 @@ da10b7b24d2396c481b5e1ab07a44fb5556148af38e04652e255350a52992d38  cash_merge_bas
 2bc1ea3b3c6e71855347e9e0399508e3ae2e7559a46a2f533a46c14b11c04d39  cash_ksweep_real.py
 --- 2026-12-23 05:24:26 smoke run (CPU, throwaway experts) ended rc=0; generation checked against cash_latebind.free_gen and the stored flags on 64 already published outcomes (0 mismatches); NO code change, 2bc1ea3b is the hash of the full run. Queued behind another job on the same GPU.
 --- 2026-12-23 05:26:00 independent re-analysis for KSWEEP-REAL written before the result: 93178a308598bed9f3466d573ce1e3422e073567049aa7ff18e4691a50063e86  paper/reanalyze_ksweep.py
+--- 2026-12-23 09:28:53 KSWEEP-REAL full run 07:23:33-09:25:57, rc=0, script unchanged (2bc1ea3b). HK.1, HK.2, HK.4 held, HK.3 failed (lower end -3.14).
